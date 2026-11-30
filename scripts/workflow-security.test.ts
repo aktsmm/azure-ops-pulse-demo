@@ -272,6 +272,22 @@ describe("AI insight publication gate", () => {
     expect(insights).toContain('[ "$repo" = "$GITHUB_REPOSITORY" ] || reject');
   });
 
+  it("opens a tracking issue when a scheduled collection or its publication fails", () => {
+    const collection = readFileSync(".github/workflows/collect-azure.yml", "utf8").replace(/\r\n/g, "\n");
+    const alert = collection.split("\n  alert-on-failure:\n")[1] ?? "";
+
+    expect(alert).toMatch(/^ {4}needs: \[collect, publish-insights\]$/m);
+    expect(alert).toContain("needs.collect.result == 'failure'");
+    expect(alert).toContain("needs.publish-insights.result == 'failure'");
+    // Notification alone must not widen what the collection token can write.
+    expect(alert).toMatch(/permissions:\n {6}issues: write\n {4}steps:/);
+    expect(alert).not.toContain("contents:");
+    expect(alert).not.toContain("actions:");
+    expect(alert).not.toContain("actions/checkout");
+    expect(alert).toContain("gh issue comment");
+    expect(alert).toContain("gh issue create");
+  });
+
   it("keeps collection scheduled and AI analysis event driven", () => {
     const agentSource = readFileSync(".github/workflows/ai-insights.md", "utf8");
     const agentLock = readFileSync(".github/workflows/ai-insights.lock.yml", "utf8");

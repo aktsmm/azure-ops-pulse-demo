@@ -16,7 +16,7 @@ permissions:
   copilot-requests: write
 
 engine: copilot
-model: gpt-5.4
+model: gpt-6.2-sol
 network: defaults
 strict: true
 timeout-minutes: 20

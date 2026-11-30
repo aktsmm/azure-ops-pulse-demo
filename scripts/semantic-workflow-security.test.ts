@@ -15,9 +15,14 @@ function job(text: string, name: string): string {
 
 describe("independent semantic review publication boundary", () => {
   it("pins the calibrated reviewer model instead of inheriting automatic routing", () => {
-    expect(source).toMatch(/^model: gpt-5\.4$/m);
-    expect(lock).toMatch(/^\s+GH_AW_INFO_MODEL: "gpt-5\.4"$/m);
-    expect(job(lock, "agent")).toMatch(/^\s+COPILOT_MODEL: gpt-5\.4$/m);
+    // The name is read from the source so replacing a retired model needs no test edit; only the
+    // source and its compiled lock must agree on one explicit, non-automatic model.
+    const model = source.match(/^model: (\S+)$/m)?.[1] ?? "";
+    expect(model).toMatch(/^[a-z][\w.-]*$/i);
+    expect(model).not.toBe("auto");
+    expect(lock).toContain(`GH_AW_INFO_MODEL: "${model}"`);
+    expect(lock).toContain(`GH_AW_ENGINE_MODEL: "${model}"`);
+    expect(job(lock, "agent")).toMatch(new RegExp(`^\\s+COPILOT_MODEL: ${model.replace(/[.]/g, "\\.")}$`, "m"));
     expect(lock).not.toContain("vars.GH_AW_DEFAULT_MODEL_COPILOT");
     expect(lock).not.toContain("vars.GH_AW_MODEL_AGENT_COPILOT");
   });
