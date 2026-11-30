@@ -140,3 +140,34 @@ jobs:
     uses: ./.github/workflows/publish-ai-insights.yml
     with:
       analysis-run-id: ${{ needs.collect.outputs.analysis-run-id }}
+
+  # A red scheduled run notifies nobody who is not watching Actions. A retired reviewer model kept
+  # every collection failing for weeks while the site itself stayed up, so a failure opens or
+  # updates one tracking issue instead of waiting to be noticed.
+  alert-on-failure:
+    needs: [collect, publish-insights]
+    if: ${{ always() && (needs.collect.result == 'failure' || needs.publish-insights.result == 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the failure issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COLLECT_RESULT: ${{ needs.collect.result }}
+          PUBLISH_RESULT: ${{ needs.publish-insights.result }}
+        run: |
+          set -euo pipefail
+          title="Collect Azure snapshot is failing"
+          body="Run: $RUN_URL
+          collect: $COLLECT_RESULT
+          publish-insights: $PUBLISH_RESULT
+
+          Open the failed job log. If the independent semantic review reports \`did not resolve against catalog\`, the model pinned in \`.github/workflows/review-ai-insights.md\` was retired; replace it as described in the README."
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi
