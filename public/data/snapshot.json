@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.4.0",
-  "generatedAt": "2026-11-27T03:28:39.433Z",
+  "generatedAt": "2026-11-30T08:56:08.603Z",
   "mode": "AZURE",
   "freshness": {
     "state": "fresh",
     "ageMinutes": 0,
-    "lastSuccessfulCollection": "2026-11-27T03:28:39.433Z",
+    "lastSuccessfulCollection": "2026-11-30T08:56:08.603Z",
     "nextScheduledCollection": "Tuesday / Friday 06:00 JST"
   },
   "scope": {
@@ -37,7 +37,7 @@
     {
       "source": "Activity Log",
       "availability": "available",
-      "message": "6 recent Activity Log events were collected without actor or resource detail."
+      "message": "8 recent Activity Log events were collected without actor or resource detail."
     },
     {
       "source": "Defender for Cloud",
@@ -121,7 +121,7 @@
       },
       {
         "id": "event-cd198459",
-        "timestamp": "2026-11-25T19:23:23.4684636Z",
+        "timestamp": "2026-11-29T19:23:24.2583988Z",
         "severity": "info",
         "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
@@ -129,7 +129,7 @@
       },
       {
         "id": "event-cc1982c6",
-        "timestamp": "2026-11-25T19:23:22.3038086Z",
+        "timestamp": "2026-11-29T19:23:22.7271155Z",
         "severity": "info",
         "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
@@ -137,7 +137,7 @@
       },
       {
         "id": "event-cb198133",
-        "timestamp": "2026-11-23T19:23:26.4444784Z",
+        "timestamp": "2026-11-27T19:23:24.1387075Z",
         "severity": "info",
         "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
@@ -145,7 +145,7 @@
       },
       {
         "id": "event-ca197fa0",
-        "timestamp": "2026-11-23T19:23:25.3350047Z",
+        "timestamp": "2026-11-27T19:23:22.638718Z",
         "severity": "info",
         "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
@@ -203,7 +203,7 @@
       "availability": "available",
       "approximateAmount": "約¥2.3万"
     },
-    "deltaPercent": -9.6,
+    "deltaPercent": -5.9,
     "forecast": {
       "availability": "unavailable",
       "approximateAmount": null
@@ -218,25 +218,25 @@
         "name": "Azure Cognitive Search",
         "approximateAmount": "約¥1.4万",
         "sharePercent": 66.3,
-        "deltaPercent": -5
+        "deltaPercent": -4.2
       },
       {
         "name": "Load Balancer",
         "approximateAmount": "約¥3千",
         "sharePercent": 12.5,
-        "deltaPercent": -4.7
+        "deltaPercent": -4
       },
       {
         "name": "Foundry Tools",
         "approximateAmount": "約¥1千",
-        "sharePercent": 6.5,
-        "deltaPercent": -48.2
+        "sharePercent": 6.4,
+        "deltaPercent": -27.3
       },
       {
         "name": "Storage",
         "approximateAmount": "約¥1千",
         "sharePercent": 5,
-        "deltaPercent": -2.3
+        "deltaPercent": -0.9
       },
       {
         "name": "Container Registry",
@@ -253,7 +253,7 @@
       {
         "name": "Logic Apps",
         "approximateAmount": "約¥1千未満",
-        "sharePercent": 2,
+        "sharePercent": 2.1,
         "deltaPercent": null
       },
       {
@@ -1767,7 +1767,7 @@
       {
         "category": "HighAvailability",
         "impact": "High",
-        "count": 22
+        "count": 23
       },
       {
         "category": "HighAvailability",
@@ -1793,9 +1793,9 @@
     "details": {
       "availability": "partial",
       "message": "内容は公式の種類 ID と照合した固定カタログです。影響度は期限ではありません。状態不明は未対応と断定せず、非公開の内容は Azure ポータルで確認してください。",
-      "mappedRecommendationCount": 24,
-      "withheldRecommendationCount": 7,
-      "excludedRecommendationCount": 9,
+      "mappedRecommendationCount": 23,
+      "withheldRecommendationCount": 8,
+      "excludedRecommendationCount": 10,
       "lifecycleUnknownCount": 0,
       "affectedResourceCount": null,
       "groups": [
@@ -2119,52 +2119,6 @@
         },
         {
           "resourceRefs": [
-            "res-220853c2"
-          ],
-          "targets": [
-            {
-              "resourceRef": "res-220853c2",
-              "type": "microsoft.storage/storageaccounts",
-              "region": "eastasia"
-            }
-          ],
-          "scopeCounts": {
-            "resource": 1,
-            "subscription": 0,
-            "unknown": 0
-          },
-          "targetCoverage": {
-            "totalResources": 1,
-            "publishedResources": 1,
-            "unresolvedResources": 0,
-            "truncated": false
-          },
-          "id": "storage-tls-version",
-          "category": "HighAvailability",
-          "contentStatus": "mapped",
-          "count": 1,
-          "impacts": {
-            "High": 1,
-            "Medium": 0,
-            "Low": 0,
-            "Unknown": 0
-          },
-          "affectedResourceCount": 1,
-          "resourceTypes": [
-            {
-              "type": "microsoft.storage/storageaccounts",
-              "count": 1
-            }
-          ],
-          "title": "Storage の TLS 設定と接続互換性を確認",
-          "description": "古い TLS に依存するクライアントは、サービスの対応変更時に接続できなくなる可能性があります。",
-          "recommendedAction": "最小 TLS 設定とクライアントの実接続バージョンを確認し、公式の適用条件・日程と照合して互換性テストを計画します。",
-          "deferWhen": "対応済み TLS で全接続を検証し、対象外または解消済みと確認できた場合だけ変更を保留し、状態を再確認します。",
-          "caveat": "稼働用途・許容停止時間・復旧要件・費用は未収集です。適用可否と現在の状態を確認し、影響度だけで緊急対応を決めません。",
-          "sourceUrl": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-reference-reliability-recommendations"
-        },
-        {
-          "resourceRefs": [
             "res-220853c2",
             "res-26cdd4ac",
             "res-598fae0d",
@@ -2393,31 +2347,31 @@
             }
           ],
           "scopeCounts": {
-            "resource": 5,
+            "resource": 6,
             "subscription": 0,
             "unknown": 0
           },
           "targetCoverage": {
-            "totalResources": 5,
+            "totalResources": 6,
             "publishedResources": 4,
-            "unresolvedResources": 1,
+            "unresolvedResources": 2,
             "truncated": false
           },
           "id": "withheld-highavailability",
           "category": "HighAvailability",
           "contentStatus": "withheld",
-          "count": 5,
+          "count": 6,
           "impacts": {
-            "High": 4,
+            "High": 5,
             "Medium": 1,
             "Low": 0,
             "Unknown": 0
           },
-          "affectedResourceCount": 5,
+          "affectedResourceCount": 6,
           "resourceTypes": [
             {
               "type": "other",
-              "count": 5
+              "count": 6
             }
           ],
           "title": "内容未分類の推奨事項",
