@@ -143,7 +143,7 @@ canonical JSON の SHA-256 で結び付けます。収集ごとに設定済み�
 正しい数値を挿入しただけの一般論、無関係な根拠の水増し、削減効果の捏造、
 期間・分母・増減方向の誤読、画面にないデータをあるとする主張は拒否対象です。
 
-レビュー用モデルは `review-ai-insights.md` の `model:` で明示的に固定し（現在は `gpt-6.2-sol`）、
+レビュー用モデルは `review-ai-insights.md` の `model:` で明示的に固定し（現在は `gpt-5.6-sol`）、
 自動ルーティングによる判定モデルの変動を避けます。
 件数だけの推奨を誤って通した自動選択モデルから切り替えていますが、判定基準や合成例の
 正解は変更していません。モデル固定後も、毎回の独立レビューと以下の照合を省略しません。
@@ -151,10 +151,14 @@ canonical JSON の SHA-256 で結び付けます。収集ごとに設定済み�
 固定したモデルが Copilot のカタログから外れると、agent ジョブが
 `known alias '<model>' did not resolve against catalog` で起動前に失敗し、独立レビューを
 通らない AI 分析は公開されません（過去の分析は保持され、収集データだけが更新されます）。
-`gpt-5.4` はこの理由で 2026-10-20 以降のレビューが失敗しました。置き換えるときは、
-手元の `copilot --model <名前> -p "reply ok"` が `is not available` にならないことを確認し、
-`model:` を更新して `npm run compile:ai-insights` で lock を再生成し、`review-ai-insights` を
-`gh aw run` で 1 回実行して成功を確認してから反映します（テストは source と lock の一致だけを検査します）。
+`gpt-5.4` はこの理由で 2026-10-20 以降のレビューが失敗しました。
+Actions の Copilot CLI は `/chat/completions` 経由で呼ぶため、手元の `copilot --model` で
+使えても `400 model "<model>" is not accessible via the /chat/completions endpoint` で拒否される
+モデルがあります（`gpt-6.1-sol` / `gpt-6.2-sol` で確認）。置き換えるときは、リポジトリ変数
+`GH_AW_MODEL_AGENT_COPILOT` に候補を設定して `ai-insights` を `main` で 1 回実行し、
+agent ジョブが `attempt 1: process closed exitCode=0` で終わることを確認してから変数を削除します。
+そのうえで `model:` を更新し、`npm run compile:ai-insights` で lock を再生成します
+（テストは source と lock の一致だけを検査します）。
 定期収集が失敗すると `Collect Azure snapshot is failing` Issue が自動で起票・追記されます。
 
 レビューには、同じ基準で判定する固定の合成例 9 件（適切な例 4 件、不適切な例 5 件）も
