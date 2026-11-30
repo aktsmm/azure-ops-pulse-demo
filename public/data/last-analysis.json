@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.4.0",
-  "generatedAt": "2026-10-15T23:32:35.325Z",
+  "generatedAt": "2026-11-30T09:29:26.768Z",
   "mode": "AZURE",
   "freshness": {
     "state": "fresh",
     "ageMinutes": 0,
-    "lastSuccessfulCollection": "2026-10-15T23:32:35.325Z",
+    "lastSuccessfulCollection": "2026-11-30T09:29:26.768Z",
     "nextScheduledCollection": "Tuesday / Friday 06:00 JST"
   },
   "scope": {
@@ -22,22 +22,22 @@
     {
       "source": "Cost Management",
       "availability": "available",
-      "message": "Current and prior comparable rounded JPY periods were collected from 11 and 14 records."
+      "message": "Current and prior comparable rounded JPY periods were collected from 12 and 11 records."
     },
     {
       "source": "Resource Health",
       "availability": "partial",
-      "message": "Resource Health evaluated 12 of 19 supported resources; 63 resources are outside Resource Health coverage."
+      "message": "Resource Health evaluated 14 of 22 supported resources; 65 resources are outside Resource Health coverage."
     },
     {
       "source": "Service Health",
       "availability": "available",
-      "message": "Service Health returned 4 events in aggregate."
+      "message": "Service Health returned 6 events in aggregate."
     },
     {
       "source": "Activity Log",
       "availability": "available",
-      "message": "4 recent Activity Log events were collected without actor or resource detail."
+      "message": "8 recent Activity Log events were collected without actor or resource detail."
     },
     {
       "source": "Defender for Cloud",
@@ -59,20 +59,20 @@
     {
       "source": "Network inventory and metrics",
       "availability": "partial",
-      "message": "Network inventory covers 10 resources; 10 were sampled for Azure Monitor metrics; 3 exposed 4 metric series; 7 have no platform metrics; 0 could not be read. Flow telemetry was not collected."
+      "message": "Network inventory covers 11 resources; 11 were sampled for Azure Monitor metrics; 4 exposed 5 metric series; 7 have no platform metrics; 0 could not be read. Flow telemetry was not collected."
     }
   ],
   "overview": {
     "metrics": [
       {
         "label": "Resource Health の評価範囲",
-        "value": "63%",
-        "change": "対応 19 件中 12 件を評価済み（対象外 63 件）",
+        "value": "64%",
+        "change": "対応 22 件中 14 件を評価済み（対象外 65 件）",
         "direction": "flat",
         "severity": "info",
         "points": [
-          63,
-          63
+          64,
+          64
         ]
       },
       {
@@ -116,12 +116,12 @@
         "timestamp": "現在のスナップショット",
         "severity": "healthy",
         "title": "Azure データ収集が完了",
-        "detail": "82 件のリソースをサニタイズし、利用不可の任意ソースは 0 件でした。",
+        "detail": "87 件のリソースをサニタイズし、利用不可の任意ソースは 0 件でした。",
         "route": "/overview"
       },
       {
         "id": "event-cd198459",
-        "timestamp": "2026-10-14T19:23:12.4866585Z",
+        "timestamp": "2026-11-29T19:23:24.2583988Z",
         "severity": "info",
         "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
@@ -129,7 +129,7 @@
       },
       {
         "id": "event-cc1982c6",
-        "timestamp": "2026-10-14T19:23:10.9866585Z",
+        "timestamp": "2026-11-29T19:23:22.7271155Z",
         "severity": "info",
         "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
@@ -137,7 +137,7 @@
       },
       {
         "id": "event-cb198133",
-        "timestamp": "2026-10-12T19:23:41.0864558Z",
+        "timestamp": "2026-11-27T19:23:24.1387075Z",
         "severity": "info",
         "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
@@ -145,7 +145,7 @@
       },
       {
         "id": "event-ca197fa0",
-        "timestamp": "2026-10-12T19:23:39.9145466Z",
+        "timestamp": "2026-11-27T19:23:22.638718Z",
         "severity": "info",
         "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
@@ -154,7 +154,7 @@
       {
         "id": "event-ff907070",
         "timestamp": "現在の収集期間",
-        "severity": "info",
+        "severity": "warning",
         "title": "Service Health イベントを検出",
         "detail": "影響を受けたサブスクリプションやリソースの詳細を除き、サービス単位の状態のみを表示します。",
         "route": "/reliability"
@@ -197,13 +197,13 @@
     },
     "current": {
       "availability": "available",
-      "approximateAmount": "約¥2.4万"
+      "approximateAmount": "約¥2.1万"
     },
     "previous": {
       "availability": "available",
-      "approximateAmount": "約¥2.2万"
+      "approximateAmount": "約¥2.3万"
     },
-    "deltaPercent": 8.1,
+    "deltaPercent": -5.9,
     "forecast": {
       "availability": "unavailable",
       "approximateAmount": null
@@ -217,55 +217,55 @@
       {
         "name": "Azure Cognitive Search",
         "approximateAmount": "約¥1.4万",
-        "sharePercent": 60.1,
-        "deltaPercent": -1.8
-      },
-      {
-        "name": "Foundry Tools",
-        "approximateAmount": "約¥4千",
-        "sharePercent": 15.1,
-        "deltaPercent": 151.4
+        "sharePercent": 66.3,
+        "deltaPercent": -4.2
       },
       {
         "name": "Load Balancer",
         "approximateAmount": "約¥3千",
-        "sharePercent": 11.3,
-        "deltaPercent": -1.5
+        "sharePercent": 12.5,
+        "deltaPercent": -4
+      },
+      {
+        "name": "Foundry Tools",
+        "approximateAmount": "約¥1千",
+        "sharePercent": 6.4,
+        "deltaPercent": -27.3
       },
       {
         "name": "Storage",
         "approximateAmount": "約¥1千",
-        "sharePercent": 4.5,
-        "deltaPercent": -1.4
+        "sharePercent": 5,
+        "deltaPercent": -0.9
       },
       {
         "name": "Container Registry",
         "approximateAmount": "約¥1千未満",
-        "sharePercent": 3,
+        "sharePercent": 3.5,
         "deltaPercent": null
       },
       {
         "name": "Virtual Network",
         "approximateAmount": "約¥1千未満",
-        "sharePercent": 2.3,
+        "sharePercent": 2.5,
         "deltaPercent": null
       },
       {
         "name": "Logic Apps",
         "approximateAmount": "約¥1千未満",
-        "sharePercent": 1.8,
+        "sharePercent": 2.1,
         "deltaPercent": null
       },
       {
         "name": "Log Analytics",
         "approximateAmount": "約¥1千未満",
-        "sharePercent": 1.8,
+        "sharePercent": 1.7,
         "deltaPercent": null
       }
     ]
   },
   "inventory": {
-    "total": 82,
+    "total": 87,
     "resources": [
       {
         "id": "res-2b208491",
@@ -842,6 +842,19 @@
         "change": "Azure Resource Graph から収集"
       },
       {
+        "id": "res-9602c04b",
+        "name": "userassignedidentities-49134b65",
+        "resourceGroup": "rg-49b8e328",
+        "type": "microsoft.managedidentity/userassignedidentities",
+        "region": "japaneast",
+        "status": "NotApplicable",
+        "owner": "identity-caac8562",
+        "tags": {
+          "environment": "value-186b9211"
+        },
+        "change": "Azure Resource Graph から収集"
+      },
+      {
         "id": "res-5262c962",
         "name": "loadbalancers-55bf3cde",
         "resourceGroup": "rg-e8dfc19d",
@@ -980,6 +993,27 @@
         "change": "Azure Resource Graph から収集"
       },
       {
+        "id": "res-fac32cb9",
+        "name": "virtualnetworks-753c6a31",
+        "resourceGroup": "rg-49b8e328",
+        "network": {
+          "privateIpv4": [],
+          "privateCidrs": [
+            "10.247.46.0/24"
+          ],
+          "publicIpv4Masked": [],
+          "truncated": false
+        },
+        "type": "microsoft.network/virtualnetworks",
+        "region": "japaneast",
+        "status": "NotApplicable",
+        "owner": "identity-caac8562",
+        "tags": {
+          "environment": "value-186b9211"
+        },
+        "change": "Azure Resource Graph から収集"
+      },
+      {
         "id": "res-bb7df6df",
         "name": "workspaces-e65866fb",
         "resourceGroup": "rg-69f0d835",
@@ -1040,7 +1074,7 @@
         "resourceGroup": "rg-8c2924db",
         "type": "microsoft.operationalinsights/workspaces",
         "region": "japaneast",
-        "status": "Unknown",
+        "status": "Healthy",
         "owner": "identity-caac8562",
         "tags": {},
         "change": "Azure Resource Graph から収集"
@@ -1149,6 +1183,19 @@
         "change": "Azure Resource Graph から収集"
       },
       {
+        "id": "res-815fa6ab",
+        "name": "storageaccounts-7dfd2095",
+        "resourceGroup": "rg-49b8e328",
+        "type": "microsoft.storage/storageaccounts",
+        "region": "japaneast",
+        "status": "Healthy",
+        "owner": "identity-caac8562",
+        "tags": {
+          "environment": "value-186b9211"
+        },
+        "change": "Azure Resource Graph から収集"
+      },
+      {
         "id": "res-d282cf54",
         "name": "connections-67009abe",
         "resourceGroup": "rg-5806f191",
@@ -1179,6 +1226,32 @@
         "status": "NotApplicable",
         "owner": "identity-caac8562",
         "tags": {},
+        "change": "Azure Resource Graph から収集"
+      },
+      {
+        "id": "res-1449b114",
+        "name": "serverfarms-ecd98848",
+        "resourceGroup": "rg-49b8e328",
+        "type": "microsoft.web/serverfarms",
+        "region": "japaneast",
+        "status": "Unknown",
+        "owner": "identity-caac8562",
+        "tags": {
+          "environment": "value-186b9211"
+        },
+        "change": "Azure Resource Graph から収集"
+      },
+      {
+        "id": "res-596b514b",
+        "name": "sites-32476ee3",
+        "resourceGroup": "rg-49b8e328",
+        "type": "microsoft.web/sites",
+        "region": "japaneast",
+        "status": "Unknown",
+        "owner": "identity-caac8562",
+        "tags": {
+          "environment": "value-186b9211"
+        },
         "change": "Azure Resource Graph から収集"
       },
       {
@@ -1275,7 +1348,7 @@
       },
       {
         "label": "microsoft.managedidentity/userassignedidentities",
-        "count": 2
+        "count": 3
       },
       {
         "label": "microsoft.network/loadbalancers",
@@ -1291,7 +1364,7 @@
       },
       {
         "label": "microsoft.network/virtualnetworks",
-        "count": 1
+        "count": 2
       },
       {
         "label": "microsoft.operationalinsights/workspaces",
@@ -1307,11 +1380,19 @@
       },
       {
         "label": "microsoft.storage/storageaccounts",
-        "count": 5
+        "count": 6
       },
       {
         "label": "microsoft.web/connections",
         "count": 3
+      },
+      {
+        "label": "microsoft.web/serverfarms",
+        "count": 1
+      },
+      {
+        "label": "microsoft.web/sites",
+        "count": 1
       },
       {
         "label": "microsoft.web/staticsites",
@@ -1325,7 +1406,7 @@
       },
       {
         "label": "japaneast",
-        "count": 59
+        "count": 64
       },
       {
         "label": "southeastasia",
@@ -1364,25 +1445,25 @@
     "meanTimeToRecover": "公開スナップショットでは未算出",
     "services": [],
     "coverage": {
-      "totalResources": 82,
-      "supportedResources": 19,
-      "notApplicableResources": 63,
-      "evaluatedResources": 12,
-      "unevaluatedResources": 7,
-      "healthyResources": 12,
+      "totalResources": 87,
+      "supportedResources": 22,
+      "notApplicableResources": 65,
+      "evaluatedResources": 14,
+      "unevaluatedResources": 8,
+      "healthyResources": 14,
       "degradedResources": 0,
       "unavailableResources": 0,
-      "supportedCoveragePercent": 63
+      "supportedCoveragePercent": 64
     },
     "serviceHealth": {
       "availability": "available",
-      "message": "Service Health reported 4 events in aggregate (3 active, 1 resolved).",
-      "activeEvents": 3,
+      "message": "Service Health reported 6 events in aggregate (5 active, 1 resolved).",
+      "activeEvents": 5,
       "resolvedEvents": 1,
       "categories": [
         {
           "label": "正常性アドバイザリ",
-          "count": 3
+          "count": 5
         },
         {
           "label": "サービスの問題",
@@ -1524,6 +1605,36 @@
           "region": "japaneast",
           "referenceOnly": false,
           "scope": "inventory"
+        },
+        {
+          "network": {
+            "privateIpv4": [],
+            "privateCidrs": [
+              "10.247.46.0/24"
+            ],
+            "publicIpv4Masked": [],
+            "truncated": false
+          },
+          "id": "res-fac32cb9",
+          "type": "microsoft.network/virtualnetworks",
+          "region": "japaneast",
+          "referenceOnly": false,
+          "scope": "inventory"
+        },
+        {
+          "network": {
+            "privateIpv4": [],
+            "privateCidrs": [
+              "10.247.46.0/26"
+            ],
+            "publicIpv4Masked": [],
+            "truncated": false
+          },
+          "id": "res-48070dc9",
+          "type": "microsoft.network/virtualnetworks/subnets",
+          "region": "japaneast",
+          "referenceOnly": false,
+          "scope": "inventory"
         }
       ],
       "edges": [
@@ -1571,12 +1682,17 @@
           "source": "res-9ba63401",
           "target": "res-bd9730c9",
           "kind": "subnet"
+        },
+        {
+          "source": "res-fac32cb9",
+          "target": "res-48070dc9",
+          "kind": "contains"
         }
       ],
       "truncated": false
     },
     "inventory": {
-      "total": 10,
+      "total": 11,
       "byType": [
         {
           "label": "networkwatchers",
@@ -1592,7 +1708,7 @@
         },
         {
           "label": "virtualnetworks",
-          "count": 1
+          "count": 2
         }
       ],
       "byRegion": [
@@ -1606,7 +1722,7 @@
         },
         {
           "label": "japaneast",
-          "count": 4
+          "count": 5
         },
         {
           "label": "japanwest",
@@ -1627,10 +1743,10 @@
       ]
     },
     "metricCoverage": {
-      "inventoryTotal": 10,
-      "sampledResources": 10,
-      "metricCapableResources": 3,
-      "metricSeries": 4,
+      "inventoryTotal": 11,
+      "sampledResources": 11,
+      "metricCapableResources": 4,
+      "metricSeries": 5,
       "notApplicableResources": 7,
       "failedResources": 0
     },
@@ -1646,82 +1762,92 @@
   "aiInsights": [
     {
       "severity": "warning",
-      "title": "Foundry Tools と Azure Cognitive Search のどちらからコストを見るか決める",
-      "observation": "Azure Cognitive Search は構成比が最大ですが変化率は小幅な減少で、Foundry Tools は構成比が小さいものの変化率が全体より大きく上振れしています。",
-      "impact": "全体の変化率が +8.1% のとき、Foundry Tools の +151.4% は全体の増加を押し上げている可能性があり、最大構成比 60.1% の Azure Cognitive Search は減少傾向のため、増加の確認は Foundry Tools を先にするのが妥当です。ただし構成比の大きさは無駄を意味せず、原因は未観測です。",
+      "title": "Storage は誤削除からの復旧とゾーン障害対策のどちらを先に検討するか決める",
+      "observation": "Azure Advisor の Blob 誤削除・上書き復旧グループは 6 件、Storage のゾーン障害対策グループは 5 件で、後者はすべて影響度「高」です。どちらも Storage アカウントが対象ですが、前者はデータ復旧、後者はアクセス継続という別の懸念です。",
+      "impact": "ゾーン障害対策は影響度「高」が 5 件ある一方、誤削除対策は影響度「中」の 6 件です。冗長化だけでは誤削除や上書きを防げないため、どちらか片方だけを検討すると復旧要件の穴が残る可能性があります。",
       "numericEvidence": [
         {
-          "label": "Foundry Tools の変化率",
-          "value": "+151.4%",
-          "source": "cost.categories.1.deltaPercent"
+          "label": "Blob 誤削除・上書き復旧グループの推奨レコード数",
+          "value": "6 件",
+          "source": "advisor.details.groups.0.count"
         },
         {
-          "label": "全体の変化率",
-          "value": "+8.1%",
-          "source": "cost.deltaPercent"
+          "label": "Storage ゾーン障害対策グループの推奨レコード数",
+          "value": "5 件",
+          "source": "advisor.details.groups.6.count"
         },
         {
-          "label": "最大構成比カテゴリの構成比",
-          "value": "60.1%",
+          "label": "Storage ゾーン障害対策グループの影響度「高」の件数",
+          "value": "5 件",
+          "source": "advisor.details.groups.6.impacts.High"
+        }
+      ],
+      "recommendedAction": "/recommendations で Blob 誤削除復旧とゾーン障害対策の両グループのガイドと対象アカウントを読みます。現在の冗長化方式、論理的な削除の保持期間、許容停止時間、データの再生成可否は未収集のため、Azure ポータルと所有者に確認してください。要件が確認できれば費用を比較して変更を検討し、再生成可能な検証データや別の検証済み復元手段があれば保留し、本番データ追加時に再評価します。",
+      "confidence": 0.74,
+      "route": "/recommendations",
+      "period": "2026-11-30 スナップショット収集時点",
+      "id": "insight-a6049999"
+    },
+    {
+      "severity": "warning",
+      "title": "コスト最大の Azure Cognitive Search でレプリカ追加の費用と継続性を比べて判断する",
+      "observation": "Azure Cognitive Search はコスト構成比 66.3% で最大カテゴリです。Azure Advisor の Azure AI Search レプリカ確認グループは 1 件あり、レプリカ不足はメンテナンスや障害時のクエリ継続性に関わります。",
+      "impact": "このカテゴリの前期比は -4.2% で全体の -5.9% より減少幅が小さく、支出の中心です。レプリカ追加は継続性を高める一方、最大カテゴリの費用を押し上げる可能性があります。ただし構成比は無駄を示すものではありません。",
+      "numericEvidence": [
+        {
+          "label": "Azure Cognitive Search のコスト構成比",
+          "value": "66.3%",
           "source": "cost.categories.0.sharePercent"
         },
         {
-          "label": "最大構成比カテゴリの変化率",
-          "value": "-1.8%",
+          "label": "Azure Cognitive Search カテゴリの前期比変化率",
+          "value": "-4.2%",
           "source": "cost.categories.0.deltaPercent"
-        }
-      ],
-      "recommendedAction": "/cost で Foundry Tools の変化率を全体および Azure Cognitive Search と比較して確認順を決めます。使用量や課金の内訳はこの画面に無いため、増加要因は外部確認として Azure ポータルのコスト分析で Foundry Tools を絞り込み、サービス内訳を確認してください。想定内の利用増なら保留し、次回収集で変化率が拡大した場合に再評価します。",
-      "confidence": 0.7,
-      "route": "/cost",
-      "period": "2026-10-16 スナップショット収集時点",
-      "id": "insight-9cda42d3"
-    },
-    {
-      "severity": "warning",
-      "title": "Storage の復旧要件とゾーン障害対策のどちらを先に確認するか決める",
-      "observation": "Storage アカウントには、Blob の誤削除・上書きからの復旧に関する推奨と、ゾーン障害対策に関する推奨が別々の内容グループとして存在します。",
-      "impact": "Blob の復旧グループの対象は 5 件、ゾーン障害対策グループの対象は 4 件です。前者は誤操作によるデータ損失、後者はゾーン停止時の継続性という異なる懸念で、必要な設定と費用が違うため、どちらも同じ Storage 対策として一括判断できません。両グループの対象が同一かは参照の突合が必要で、ここでは断定しません。",
-      "numericEvidence": [
-        {
-          "label": "Blob 復旧グループの影響対象リソース数",
-          "value": "5 件",
-          "source": "advisor.details.groups.0.affectedResourceCount"
         },
         {
-          "label": "Storage ゾーン障害対策グループの影響対象リソース数",
-          "value": "4 件",
-          "source": "advisor.details.groups.10.affectedResourceCount"
+          "label": "全体のコスト前期比",
+          "value": "-5.9%",
+          "source": "cost.deltaPercent"
+        },
+        {
+          "label": "レプリカ確認グループの推奨レコード数",
+          "value": "1 件",
+          "source": "advisor.details.groups.5.count"
         }
       ],
-      "recommendedAction": "/recommendations で「Blob の誤削除・上書きからの復旧を確認」と「Storage のゾーン障害対策を確認」のガイドと公開済み対象を読み、実際の論理的な削除の保持期間、冗長化方式、復旧要件、許容停止時間は外部確認として Azure ポータルの各 Storage アカウントと運用担当者に確認してください。再生成可能な検証データなら保留し、重要データが加わった時点で再評価します。",
+      "recommendedAction": "コスト画面でカテゴリ別の構成比と前期比を確認し、/recommendations で Azure AI Search レプリカグループのガイドと対象を読みます。現在のレプリカ数、SLA 要件、検索停止の許容度、追加費用は未収集のため、Azure ポータルのコスト分析と運用担当者で確認してください。継続性要件が確認できれば追加を検討し、検証用途で停止を許容し現行構成を検証済みなら保留して本番化時に再評価します。",
       "confidence": 0.7,
       "route": "/recommendations",
-      "period": "2026-10-16 スナップショット収集時点",
-      "id": "insight-3d51c93b"
+      "period": "2026-11-30 スナップショット収集時点",
+      "id": "insight-0cc5a42a"
     },
     {
       "severity": "warning",
-      "title": "Container Apps 環境のゾーン冗長性を本番要件に照らして判断する",
-      "observation": "Container Apps 環境に対し、影響度が「高」のゾーン冗長性の推奨が公開されており、対象の環境は 2 件が特定されています。",
-      "impact": "影響度「高」の記録が 2 件、対象の環境も 2 件で、いずれも同じ内容グループに集中しています。ゾーン障害時にアプリの継続が必要かどうかで、冗長化の費用と移行作業を負担するか、停止を許容して保留するかが分かれます。用途や停止許容は未収集です。",
+      "title": "VM のゾーン配置は対象の特定を先に行ってから変更要否を決める",
+      "observation": "Azure Advisor の VM ゾーン配置グループは 3 件で、すべて影響度「高」です。ただし対象リソースの参照は公開されておらず、未解決の対象が 3 件あります。",
+      "impact": "影響度「高」が 3 件あっても対象が特定できないため、どの VM でどのアプリが影響を受けるかは判断できません。特定前に配置変更へ進むと、停止やアプリ全体の冗長化設計を伴う変更を誤った対象に行う恐れがあります。",
       "numericEvidence": [
         {
-          "label": "影響度「高」の記録数",
-          "value": "2 件",
-          "source": "advisor.details.groups.1.impacts.High"
+          "label": "VM ゾーン配置グループの推奨レコード数",
+          "value": "3 件",
+          "source": "advisor.details.groups.7.count"
         },
         {
-          "label": "影響対象リソース数",
-          "value": "2 件",
-          "source": "advisor.details.groups.1.affectedResourceCount"
+          "label": "VM ゾーン配置グループの影響度「高」の件数",
+          "value": "3 件",
+          "source": "advisor.details.groups.7.impacts.High"
+        },
+        {
+          "label": "対象が未解決のリソース数",
+          "value": "3 件",
+          "source": "advisor.details.groups.7.targetCoverage.unresolvedResources"
         }
       ],
-      "recommendedAction": "/recommendations で「Container Apps 環境のゾーン冗長性を確認」のガイドと公開済みの対象環境を読み、環境の現在のゾーン設定、レプリカ数、許容停止時間は外部確認として Azure ポータルと運用担当者に確認してください。本番相当で停止を許容できないなら移行方法と追加費用の検討に進み、再作成手順が確認済みの検証用途なら保留し、本番化時に再評価します。",
+      "recommendedAction": "/recommendations で VM ゾーン配置グループのガイドを読みます。対象 VM は公開されていないため、Azure ポータルの推奨事項画面で対象を特定し、用途、依存先、冗長インスタンス、許容停止時間を運用担当者に確認してください。要件が確認できれば移行方法を検討し、単一 VM の停止を許容する検証・一時用途で復旧手順が検証済みなら保留し、本番化時に再評価します。",
       "confidence": 0.72,
       "route": "/recommendations",
-      "period": "2026-10-16 スナップショット収集時点",
-      "id": "insight-5b870551"
+      "period": "2026-11-30 スナップショット収集時点",
+      "id": "insight-d45d1146"
     }
   ],
   "advisor": {
@@ -1731,12 +1857,12 @@
       {
         "category": "HighAvailability",
         "impact": "High",
-        "count": 16
+        "count": 23
       },
       {
         "category": "HighAvailability",
         "impact": "Medium",
-        "count": 15
+        "count": 14
       },
       {
         "category": "OperationalExcellence",
@@ -1757,9 +1883,9 @@
     "details": {
       "availability": "partial",
       "message": "内容は公式の種類 ID と照合した固定カタログです。影響度は期限ではありません。状態不明は未対応と断定せず、非公開の内容は Azure ポータルで確認してください。",
-      "mappedRecommendationCount": 24,
-      "withheldRecommendationCount": 4,
-      "excludedRecommendationCount": 7,
+      "mappedRecommendationCount": 23,
+      "withheldRecommendationCount": 8,
+      "excludedRecommendationCount": 10,
       "lifecycleUnknownCount": 0,
       "affectedResourceCount": null,
       "groups": [
@@ -1769,6 +1895,7 @@
             "res-220853c2",
             "res-26cdd4ac",
             "res-598fae0d",
+            "res-815fa6ab",
             "res-9c4cefb3"
           ],
           "targets": [
@@ -1793,37 +1920,42 @@
               "region": "japaneast"
             },
             {
+              "resourceRef": "res-815fa6ab",
+              "type": "microsoft.storage/storageaccounts",
+              "region": "japaneast"
+            },
+            {
               "resourceRef": "res-9c4cefb3",
               "type": "microsoft.storage/storageaccounts",
               "region": "japaneast"
             }
           ],
           "scopeCounts": {
-            "resource": 5,
+            "resource": 6,
             "subscription": 0,
             "unknown": 0
           },
           "targetCoverage": {
-            "totalResources": 5,
-            "publishedResources": 5,
+            "totalResources": 6,
+            "publishedResources": 6,
             "unresolvedResources": 0,
             "truncated": false
           },
           "id": "blob-soft-delete",
           "category": "HighAvailability",
           "contentStatus": "mapped",
-          "count": 5,
+          "count": 6,
           "impacts": {
             "High": 0,
-            "Medium": 5,
+            "Medium": 6,
             "Low": 0,
             "Unknown": 0
           },
-          "affectedResourceCount": 5,
+          "affectedResourceCount": 6,
           "resourceTypes": [
             {
               "type": "microsoft.storage/storageaccounts",
-              "count": 5
+              "count": 6
             }
           ],
           "title": "Blob の誤削除・上書きからの復旧を確認",
@@ -1979,139 +2111,53 @@
         },
         {
           "resourceRefs": [
-            "res-7f62ac38"
+            "res-7f62ac38",
+            "res-fac32cb9"
           ],
           "targets": [
             {
               "resourceRef": "res-7f62ac38",
               "type": "microsoft.network/virtualnetworks",
               "region": "japaneast"
+            },
+            {
+              "resourceRef": "res-fac32cb9",
+              "type": "microsoft.network/virtualnetworks",
+              "region": "japaneast"
             }
           ],
           "scopeCounts": {
-            "resource": 1,
+            "resource": 2,
             "subscription": 0,
             "unknown": 0
           },
           "targetCoverage": {
-            "totalResources": 1,
-            "publishedResources": 1,
+            "totalResources": 2,
+            "publishedResources": 2,
             "unresolvedResources": 0,
             "truncated": false
           },
           "id": "outbound-nat-capacity",
           "category": "HighAvailability",
           "contentStatus": "mapped",
-          "count": 1,
+          "count": 2,
           "impacts": {
             "High": 0,
-            "Medium": 1,
+            "Medium": 2,
             "Low": 0,
             "Unknown": 0
           },
-          "affectedResourceCount": 1,
+          "affectedResourceCount": 2,
           "resourceTypes": [
             {
               "type": "microsoft.network/virtualnetworks",
-              "count": 1
+              "count": 2
             }
           ],
           "title": "送信接続の SNAT 容量と NAT Gateway を検討",
           "description": "SNAT ポートが不足すると外部への接続が失敗する可能性があります。発生の有無はこの集計だけでは判断できません。",
           "recommendedAction": "送信経路とピーク接続数、接続失敗の記録を確認し、NAT Gateway の採用を現在の経路・費用と比較します。",
           "deferWhen": "外部送信が不要、または既存経路でピーク時の容量と接続成功を検証済みなら保留し、負荷増加時に再評価します。",
-          "caveat": "稼働用途・許容停止時間・復旧要件・費用は未収集です。適用可否と現在の状態を確認し、影響度だけで緊急対応を決めません。",
-          "sourceUrl": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-reference-reliability-recommendations"
-        },
-        {
-          "resourceRefs": [
-            "res-126670b1"
-          ],
-          "targets": [
-            {
-              "resourceRef": "res-126670b1",
-              "type": "microsoft.containerregistry/registries",
-              "region": "japaneast"
-            }
-          ],
-          "scopeCounts": {
-            "resource": 1,
-            "subscription": 0,
-            "unknown": 0
-          },
-          "targetCoverage": {
-            "totalResources": 1,
-            "publishedResources": 1,
-            "unresolvedResources": 0,
-            "truncated": false
-          },
-          "id": "registry-geo-replication",
-          "category": "HighAvailability",
-          "contentStatus": "mapped",
-          "count": 1,
-          "impacts": {
-            "High": 1,
-            "Medium": 0,
-            "Low": 0,
-            "Unknown": 0
-          },
-          "affectedResourceCount": 1,
-          "resourceTypes": [
-            {
-              "type": "microsoft.containerregistry/registries",
-              "count": 1
-            }
-          ],
-          "title": "Container Registry のリージョン障害対策を確認",
-          "description": "単一リージョンに依存すると、障害時にイメージ取得や新しい展開ができなくなる可能性があります。",
-          "recommendedAction": "障害時にイメージ取得が必要なリージョンと代替経路を確認し、Premium の geo レプリケーションを復旧要件・費用と比較します。",
-          "deferWhen": "リージョン障害中の新規展開を許容範囲内で停止でき、代替取得手段を検証済みなら保留し、DR 設計変更時に再評価します。",
-          "caveat": "稼働用途・許容停止時間・復旧要件・費用は未収集です。適用可否と現在の状態を確認し、影響度だけで緊急対応を決めません。",
-          "sourceUrl": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-reference-reliability-recommendations"
-        },
-        {
-          "resourceRefs": [
-            "res-126670b1"
-          ],
-          "targets": [
-            {
-              "resourceRef": "res-126670b1",
-              "type": "microsoft.containerregistry/registries",
-              "region": "japaneast"
-            }
-          ],
-          "scopeCounts": {
-            "resource": 1,
-            "subscription": 0,
-            "unknown": 0
-          },
-          "targetCoverage": {
-            "totalResources": 1,
-            "publishedResources": 1,
-            "unresolvedResources": 0,
-            "truncated": false
-          },
-          "id": "registry-premium-tier",
-          "category": "HighAvailability",
-          "contentStatus": "mapped",
-          "count": 1,
-          "impacts": {
-            "High": 1,
-            "Medium": 0,
-            "Low": 0,
-            "Unknown": 0
-          },
-          "affectedResourceCount": 1,
-          "resourceTypes": [
-            {
-              "type": "microsoft.containerregistry/registries",
-              "count": 1
-            }
-          ],
-          "title": "Container Registry の階層と本番要件を確認",
-          "description": "必要な処理容量や復元性の機能が現在の階層にない場合、イメージ取得や展開に影響する可能性があります。",
-          "recommendedAction": "本番の同時取得数・帯域・必要な冗長化機能を確認し、Premium の機能と追加費用が要件に見合うか比較します。",
-          "deferWhen": "現行階層で負荷と復旧要件を満たすことを検証済みなら保留し、利用量や配備リージョンの増加時に再確認します。",
           "caveat": "稼働用途・許容停止時間・復旧要件・費用は未収集です。適用可否と現在の状態を確認し、影響度だけで緊急対応を決めません。",
           "sourceUrl": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-reference-reliability-recommendations"
         },
@@ -2162,94 +2208,11 @@
           "sourceUrl": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-reference-reliability-recommendations"
         },
         {
-          "resourceRefs": [],
-          "targets": [],
-          "scopeCounts": {
-            "resource": 0,
-            "subscription": 1,
-            "unknown": 0
-          },
-          "targetCoverage": {
-            "totalResources": 0,
-            "publishedResources": 0,
-            "unresolvedResources": 0,
-            "truncated": false
-          },
-          "id": "service-health-alert",
-          "category": "HighAvailability",
-          "contentStatus": "mapped",
-          "count": 1,
-          "impacts": {
-            "High": 1,
-            "Medium": 0,
-            "Low": 0,
-            "Unknown": 0
-          },
-          "affectedResourceCount": null,
-          "resourceTypes": [
-            {
-              "type": "microsoft.subscriptions/subscriptions",
-              "count": 1
-            }
-          ],
-          "title": "Service Health の通知経路を確認",
-          "description": "サービス障害や計画メンテナンスを担当者が認識できないと、初動が遅れる可能性があります。",
-          "recommendedAction": "対象サービス・リージョンを選び、Service Health アラートの有無、受信担当、通知テストを確認します。",
-          "deferWhen": "同等の通知と担当者への連絡経路が検証済みなら、新規作成を保留し、対象範囲の変更時に再確認します。",
-          "caveat": "稼働用途・許容停止時間・復旧要件・費用は未収集です。適用可否と現在の状態を確認し、影響度だけで緊急対応を決めません。",
-          "sourceUrl": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-reference-reliability-recommendations"
-        },
-        {
-          "resourceRefs": [
-            "res-220853c2"
-          ],
-          "targets": [
-            {
-              "resourceRef": "res-220853c2",
-              "type": "microsoft.storage/storageaccounts",
-              "region": "eastasia"
-            }
-          ],
-          "scopeCounts": {
-            "resource": 1,
-            "subscription": 0,
-            "unknown": 0
-          },
-          "targetCoverage": {
-            "totalResources": 1,
-            "publishedResources": 1,
-            "unresolvedResources": 0,
-            "truncated": false
-          },
-          "id": "storage-tls-version",
-          "category": "HighAvailability",
-          "contentStatus": "mapped",
-          "count": 1,
-          "impacts": {
-            "High": 1,
-            "Medium": 0,
-            "Low": 0,
-            "Unknown": 0
-          },
-          "affectedResourceCount": 1,
-          "resourceTypes": [
-            {
-              "type": "microsoft.storage/storageaccounts",
-              "count": 1
-            }
-          ],
-          "title": "Storage の TLS 設定と接続互換性を確認",
-          "description": "古い TLS に依存するクライアントは、サービスの対応変更時に接続できなくなる可能性があります。",
-          "recommendedAction": "最小 TLS 設定とクライアントの実接続バージョンを確認し、公式の適用条件・日程と照合して互換性テストを計画します。",
-          "deferWhen": "対応済み TLS で全接続を検証し、対象外または解消済みと確認できた場合だけ変更を保留し、状態を再確認します。",
-          "caveat": "稼働用途・許容停止時間・復旧要件・費用は未収集です。適用可否と現在の状態を確認し、影響度だけで緊急対応を決めません。",
-          "sourceUrl": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-reference-reliability-recommendations"
-        },
-        {
           "resourceRefs": [
             "res-220853c2",
             "res-26cdd4ac",
             "res-598fae0d",
+            "res-815fa6ab",
             "res-9c4cefb3"
           ],
           "targets": [
@@ -2269,37 +2232,42 @@
               "region": "japaneast"
             },
             {
+              "resourceRef": "res-815fa6ab",
+              "type": "microsoft.storage/storageaccounts",
+              "region": "japaneast"
+            },
+            {
               "resourceRef": "res-9c4cefb3",
               "type": "microsoft.storage/storageaccounts",
               "region": "japaneast"
             }
           ],
           "scopeCounts": {
-            "resource": 4,
+            "resource": 5,
             "subscription": 0,
             "unknown": 0
           },
           "targetCoverage": {
-            "totalResources": 4,
-            "publishedResources": 4,
+            "totalResources": 5,
+            "publishedResources": 5,
             "unresolvedResources": 0,
             "truncated": false
           },
           "id": "storage-zone-redundancy",
           "category": "HighAvailability",
           "contentStatus": "mapped",
-          "count": 4,
+          "count": 5,
           "impacts": {
-            "High": 4,
+            "High": 5,
             "Medium": 0,
             "Low": 0,
             "Unknown": 0
           },
-          "affectedResourceCount": 4,
+          "affectedResourceCount": 5,
           "resourceTypes": [
             {
               "type": "microsoft.storage/storageaccounts",
-              "count": 4
+              "count": 5
             }
           ],
           "title": "Storage のゾーン障害対策を確認",
@@ -2441,41 +2409,59 @@
         },
         {
           "resourceRefs": [
-            "res-71b61500"
+            "res-1449b114",
+            "res-596b514b",
+            "res-71b61500",
+            "res-dc0ef377"
           ],
           "targets": [
             {
+              "resourceRef": "res-1449b114",
+              "type": "microsoft.web/serverfarms",
+              "region": "japaneast"
+            },
+            {
+              "resourceRef": "res-596b514b",
+              "type": "microsoft.web/sites",
+              "region": "japaneast"
+            },
+            {
               "resourceRef": "res-71b61500",
+              "type": "microsoft.operationalinsights/workspaces",
+              "region": "japaneast"
+            },
+            {
+              "resourceRef": "res-dc0ef377",
               "type": "microsoft.operationalinsights/workspaces",
               "region": "japaneast"
             }
           ],
           "scopeCounts": {
-            "resource": 2,
+            "resource": 6,
             "subscription": 0,
             "unknown": 0
           },
           "targetCoverage": {
-            "totalResources": 2,
-            "publishedResources": 1,
-            "unresolvedResources": 1,
+            "totalResources": 6,
+            "publishedResources": 4,
+            "unresolvedResources": 2,
             "truncated": false
           },
           "id": "withheld-highavailability",
           "category": "HighAvailability",
           "contentStatus": "withheld",
-          "count": 2,
+          "count": 6,
           "impacts": {
-            "High": 1,
+            "High": 5,
             "Medium": 1,
             "Low": 0,
             "Unknown": 0
           },
-          "affectedResourceCount": 2,
+          "affectedResourceCount": 6,
           "resourceTypes": [
             {
               "type": "other",
-              "count": 2
+              "count": 6
             }
           ],
           "title": "内容未分類の推奨事項",

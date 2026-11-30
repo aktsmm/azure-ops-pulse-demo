@@ -1759,7 +1759,97 @@
       "flows": []
     }
   },
-  "aiInsights": [],
+  "aiInsights": [
+    {
+      "severity": "warning",
+      "title": "Storage は誤削除からの復旧とゾーン障害対策のどちらを先に検討するか決める",
+      "observation": "Azure Advisor の Blob 誤削除・上書き復旧グループは 6 件、Storage のゾーン障害対策グループは 5 件で、後者はすべて影響度「高」です。どちらも Storage アカウントが対象ですが、前者はデータ復旧、後者はアクセス継続という別の懸念です。",
+      "impact": "ゾーン障害対策は影響度「高」が 5 件ある一方、誤削除対策は影響度「中」の 6 件です。冗長化だけでは誤削除や上書きを防げないため、どちらか片方だけを検討すると復旧要件の穴が残る可能性があります。",
+      "numericEvidence": [
+        {
+          "label": "Blob 誤削除・上書き復旧グループの推奨レコード数",
+          "value": "6 件",
+          "source": "advisor.details.groups.0.count"
+        },
+        {
+          "label": "Storage ゾーン障害対策グループの推奨レコード数",
+          "value": "5 件",
+          "source": "advisor.details.groups.6.count"
+        },
+        {
+          "label": "Storage ゾーン障害対策グループの影響度「高」の件数",
+          "value": "5 件",
+          "source": "advisor.details.groups.6.impacts.High"
+        }
+      ],
+      "recommendedAction": "/recommendations で Blob 誤削除復旧とゾーン障害対策の両グループのガイドと対象アカウントを読みます。現在の冗長化方式、論理的な削除の保持期間、許容停止時間、データの再生成可否は未収集のため、Azure ポータルと所有者に確認してください。要件が確認できれば費用を比較して変更を検討し、再生成可能な検証データや別の検証済み復元手段があれば保留し、本番データ追加時に再評価します。",
+      "confidence": 0.74,
+      "route": "/recommendations",
+      "period": "2026-11-30 スナップショット収集時点",
+      "id": "insight-a6049999"
+    },
+    {
+      "severity": "warning",
+      "title": "コスト最大の Azure Cognitive Search でレプリカ追加の費用と継続性を比べて判断する",
+      "observation": "Azure Cognitive Search はコスト構成比 66.3% で最大カテゴリです。Azure Advisor の Azure AI Search レプリカ確認グループは 1 件あり、レプリカ不足はメンテナンスや障害時のクエリ継続性に関わります。",
+      "impact": "このカテゴリの前期比は -4.2% で全体の -5.9% より減少幅が小さく、支出の中心です。レプリカ追加は継続性を高める一方、最大カテゴリの費用を押し上げる可能性があります。ただし構成比は無駄を示すものではありません。",
+      "numericEvidence": [
+        {
+          "label": "Azure Cognitive Search のコスト構成比",
+          "value": "66.3%",
+          "source": "cost.categories.0.sharePercent"
+        },
+        {
+          "label": "Azure Cognitive Search カテゴリの前期比変化率",
+          "value": "-4.2%",
+          "source": "cost.categories.0.deltaPercent"
+        },
+        {
+          "label": "全体のコスト前期比",
+          "value": "-5.9%",
+          "source": "cost.deltaPercent"
+        },
+        {
+          "label": "レプリカ確認グループの推奨レコード数",
+          "value": "1 件",
+          "source": "advisor.details.groups.5.count"
+        }
+      ],
+      "recommendedAction": "コスト画面でカテゴリ別の構成比と前期比を確認し、/recommendations で Azure AI Search レプリカグループのガイドと対象を読みます。現在のレプリカ数、SLA 要件、検索停止の許容度、追加費用は未収集のため、Azure ポータルのコスト分析と運用担当者で確認してください。継続性要件が確認できれば追加を検討し、検証用途で停止を許容し現行構成を検証済みなら保留して本番化時に再評価します。",
+      "confidence": 0.7,
+      "route": "/recommendations",
+      "period": "2026-11-30 スナップショット収集時点",
+      "id": "insight-0cc5a42a"
+    },
+    {
+      "severity": "warning",
+      "title": "VM のゾーン配置は対象の特定を先に行ってから変更要否を決める",
+      "observation": "Azure Advisor の VM ゾーン配置グループは 3 件で、すべて影響度「高」です。ただし対象リソースの参照は公開されておらず、未解決の対象が 3 件あります。",
+      "impact": "影響度「高」が 3 件あっても対象が特定できないため、どの VM でどのアプリが影響を受けるかは判断できません。特定前に配置変更へ進むと、停止やアプリ全体の冗長化設計を伴う変更を誤った対象に行う恐れがあります。",
+      "numericEvidence": [
+        {
+          "label": "VM ゾーン配置グループの推奨レコード数",
+          "value": "3 件",
+          "source": "advisor.details.groups.7.count"
+        },
+        {
+          "label": "VM ゾーン配置グループの影響度「高」の件数",
+          "value": "3 件",
+          "source": "advisor.details.groups.7.impacts.High"
+        },
+        {
+          "label": "対象が未解決のリソース数",
+          "value": "3 件",
+          "source": "advisor.details.groups.7.targetCoverage.unresolvedResources"
+        }
+      ],
+      "recommendedAction": "/recommendations で VM ゾーン配置グループのガイドを読みます。対象 VM は公開されていないため、Azure ポータルの推奨事項画面で対象を特定し、用途、依存先、冗長インスタンス、許容停止時間を運用担当者に確認してください。要件が確認できれば移行方法を検討し、単一 VM の停止を許容する検証・一時用途で復旧手順が検証済みなら保留し、本番化時に再評価します。",
+      "confidence": 0.72,
+      "route": "/recommendations",
+      "period": "2026-11-30 スナップショット収集時点",
+      "id": "insight-d45d1146"
+    }
+  ],
   "advisor": {
     "availability": "available",
     "message": "カテゴリ・影響度の件数は全ライフサイクルの推奨レコード数です。対応候補の内容別集計は完了・却下・延期を除外します。",
