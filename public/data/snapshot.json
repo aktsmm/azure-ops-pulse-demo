@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.4.0",
-  "generatedAt": "2026-11-30T09:29:26.768Z",
+  "generatedAt": "2026-12-01T09:43:33.760Z",
   "mode": "AZURE",
   "freshness": {
     "state": "fresh",
     "ageMinutes": 0,
-    "lastSuccessfulCollection": "2026-11-30T09:29:26.768Z",
+    "lastSuccessfulCollection": "2026-12-01T09:43:33.760Z",
     "nextScheduledCollection": "Tuesday / Friday 06:00 JST"
   },
   "scope": {
@@ -32,12 +32,12 @@
     {
       "source": "Service Health",
       "availability": "available",
-      "message": "Service Health returned 6 events in aggregate."
+      "message": "Service Health returned 7 events in aggregate."
     },
     {
       "source": "Activity Log",
       "availability": "available",
-      "message": "8 recent Activity Log events were collected without actor or resource detail."
+      "message": "7 recent Activity Log events were collected without actor or resource detail."
     },
     {
       "source": "Defender for Cloud",
@@ -121,6 +121,14 @@
       },
       {
         "id": "event-cd198459",
+        "timestamp": "2026-11-30T21:59:22.7462951Z",
+        "severity": "info",
+        "title": "Service Health 操作を検出",
+        "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
+        "route": "/overview"
+      },
+      {
+        "id": "event-cc1982c6",
         "timestamp": "2026-11-29T19:23:24.2583988Z",
         "severity": "info",
         "title": "管理操作を検出",
@@ -128,7 +136,7 @@
         "route": "/overview"
       },
       {
-        "id": "event-cc1982c6",
+        "id": "event-cb198133",
         "timestamp": "2026-11-29T19:23:22.7271155Z",
         "severity": "info",
         "title": "管理操作を検出",
@@ -136,16 +144,8 @@
         "route": "/overview"
       },
       {
-        "id": "event-cb198133",
-        "timestamp": "2026-11-27T19:23:24.1387075Z",
-        "severity": "info",
-        "title": "管理操作を検出",
-        "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
-        "route": "/overview"
-      },
-      {
         "id": "event-ca197fa0",
-        "timestamp": "2026-11-27T19:23:22.638718Z",
+        "timestamp": "2026-11-27T19:23:24.1387075Z",
         "severity": "info",
         "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
@@ -197,13 +197,13 @@
     },
     "current": {
       "availability": "available",
-      "approximateAmount": "約¥2.1万"
+      "approximateAmount": "約¥2.2万"
     },
     "previous": {
       "availability": "available",
       "approximateAmount": "約¥2.3万"
     },
-    "deltaPercent": -5.9,
+    "deltaPercent": -4.7,
     "forecast": {
       "availability": "unavailable",
       "approximateAmount": null
@@ -217,31 +217,31 @@
       {
         "name": "Azure Cognitive Search",
         "approximateAmount": "約¥1.4万",
-        "sharePercent": 66.3,
-        "deltaPercent": -4.2
+        "sharePercent": 65.3,
+        "deltaPercent": -4.4
       },
       {
         "name": "Load Balancer",
         "approximateAmount": "約¥3千",
-        "sharePercent": 12.5,
-        "deltaPercent": -4
+        "sharePercent": 12.3,
+        "deltaPercent": -4.3
       },
       {
         "name": "Foundry Tools",
-        "approximateAmount": "約¥1千",
-        "sharePercent": 6.4,
-        "deltaPercent": -27.3
+        "approximateAmount": "約¥2千",
+        "sharePercent": 7.8,
+        "deltaPercent": -10.3
       },
       {
         "name": "Storage",
         "approximateAmount": "約¥1千",
-        "sharePercent": 5,
-        "deltaPercent": -0.9
+        "sharePercent": 4.9,
+        "deltaPercent": -1.1
       },
       {
         "name": "Container Registry",
         "approximateAmount": "約¥1千未満",
-        "sharePercent": 3.5,
+        "sharePercent": 3.4,
         "deltaPercent": null
       },
       {
@@ -253,13 +253,13 @@
       {
         "name": "Logic Apps",
         "approximateAmount": "約¥1千未満",
-        "sharePercent": 2.1,
+        "sharePercent": 2,
         "deltaPercent": null
       },
       {
         "name": "Log Analytics",
         "approximateAmount": "約¥1千未満",
-        "sharePercent": 1.7,
+        "sharePercent": 1.6,
         "deltaPercent": null
       }
     ]
@@ -1457,8 +1457,8 @@
     },
     "serviceHealth": {
       "availability": "available",
-      "message": "Service Health reported 6 events in aggregate (5 active, 1 resolved).",
-      "activeEvents": 5,
+      "message": "Service Health reported 7 events in aggregate (6 active, 1 resolved).",
+      "activeEvents": 6,
       "resolvedEvents": 1,
       "categories": [
         {
@@ -1467,6 +1467,10 @@
         },
         {
           "label": "サービスの問題",
+          "count": 1
+        },
+        {
+          "label": "計画メンテナンス",
           "count": 1
         }
       ]
@@ -1759,97 +1763,7 @@
       "flows": []
     }
   },
-  "aiInsights": [
-    {
-      "severity": "warning",
-      "title": "Storage は誤削除からの復旧とゾーン障害対策のどちらを先に検討するか決める",
-      "observation": "Azure Advisor の Blob 誤削除・上書き復旧グループは 6 件、Storage のゾーン障害対策グループは 5 件で、後者はすべて影響度「高」です。どちらも Storage アカウントが対象ですが、前者はデータ復旧、後者はアクセス継続という別の懸念です。",
-      "impact": "ゾーン障害対策は影響度「高」が 5 件ある一方、誤削除対策は影響度「中」の 6 件です。冗長化だけでは誤削除や上書きを防げないため、どちらか片方だけを検討すると復旧要件の穴が残る可能性があります。",
-      "numericEvidence": [
-        {
-          "label": "Blob 誤削除・上書き復旧グループの推奨レコード数",
-          "value": "6 件",
-          "source": "advisor.details.groups.0.count"
-        },
-        {
-          "label": "Storage ゾーン障害対策グループの推奨レコード数",
-          "value": "5 件",
-          "source": "advisor.details.groups.6.count"
-        },
-        {
-          "label": "Storage ゾーン障害対策グループの影響度「高」の件数",
-          "value": "5 件",
-          "source": "advisor.details.groups.6.impacts.High"
-        }
-      ],
-      "recommendedAction": "/recommendations で Blob 誤削除復旧とゾーン障害対策の両グループのガイドと対象アカウントを読みます。現在の冗長化方式、論理的な削除の保持期間、許容停止時間、データの再生成可否は未収集のため、Azure ポータルと所有者に確認してください。要件が確認できれば費用を比較して変更を検討し、再生成可能な検証データや別の検証済み復元手段があれば保留し、本番データ追加時に再評価します。",
-      "confidence": 0.74,
-      "route": "/recommendations",
-      "period": "2026-11-30 スナップショット収集時点",
-      "id": "insight-a6049999"
-    },
-    {
-      "severity": "warning",
-      "title": "コスト最大の Azure Cognitive Search でレプリカ追加の費用と継続性を比べて判断する",
-      "observation": "Azure Cognitive Search はコスト構成比 66.3% で最大カテゴリです。Azure Advisor の Azure AI Search レプリカ確認グループは 1 件あり、レプリカ不足はメンテナンスや障害時のクエリ継続性に関わります。",
-      "impact": "このカテゴリの前期比は -4.2% で全体の -5.9% より減少幅が小さく、支出の中心です。レプリカ追加は継続性を高める一方、最大カテゴリの費用を押し上げる可能性があります。ただし構成比は無駄を示すものではありません。",
-      "numericEvidence": [
-        {
-          "label": "Azure Cognitive Search のコスト構成比",
-          "value": "66.3%",
-          "source": "cost.categories.0.sharePercent"
-        },
-        {
-          "label": "Azure Cognitive Search カテゴリの前期比変化率",
-          "value": "-4.2%",
-          "source": "cost.categories.0.deltaPercent"
-        },
-        {
-          "label": "全体のコスト前期比",
-          "value": "-5.9%",
-          "source": "cost.deltaPercent"
-        },
-        {
-          "label": "レプリカ確認グループの推奨レコード数",
-          "value": "1 件",
-          "source": "advisor.details.groups.5.count"
-        }
-      ],
-      "recommendedAction": "コスト画面でカテゴリ別の構成比と前期比を確認し、/recommendations で Azure AI Search レプリカグループのガイドと対象を読みます。現在のレプリカ数、SLA 要件、検索停止の許容度、追加費用は未収集のため、Azure ポータルのコスト分析と運用担当者で確認してください。継続性要件が確認できれば追加を検討し、検証用途で停止を許容し現行構成を検証済みなら保留して本番化時に再評価します。",
-      "confidence": 0.7,
-      "route": "/recommendations",
-      "period": "2026-11-30 スナップショット収集時点",
-      "id": "insight-0cc5a42a"
-    },
-    {
-      "severity": "warning",
-      "title": "VM のゾーン配置は対象の特定を先に行ってから変更要否を決める",
-      "observation": "Azure Advisor の VM ゾーン配置グループは 3 件で、すべて影響度「高」です。ただし対象リソースの参照は公開されておらず、未解決の対象が 3 件あります。",
-      "impact": "影響度「高」が 3 件あっても対象が特定できないため、どの VM でどのアプリが影響を受けるかは判断できません。特定前に配置変更へ進むと、停止やアプリ全体の冗長化設計を伴う変更を誤った対象に行う恐れがあります。",
-      "numericEvidence": [
-        {
-          "label": "VM ゾーン配置グループの推奨レコード数",
-          "value": "3 件",
-          "source": "advisor.details.groups.7.count"
-        },
-        {
-          "label": "VM ゾーン配置グループの影響度「高」の件数",
-          "value": "3 件",
-          "source": "advisor.details.groups.7.impacts.High"
-        },
-        {
-          "label": "対象が未解決のリソース数",
-          "value": "3 件",
-          "source": "advisor.details.groups.7.targetCoverage.unresolvedResources"
-        }
-      ],
-      "recommendedAction": "/recommendations で VM ゾーン配置グループのガイドを読みます。対象 VM は公開されていないため、Azure ポータルの推奨事項画面で対象を特定し、用途、依存先、冗長インスタンス、許容停止時間を運用担当者に確認してください。要件が確認できれば移行方法を検討し、単一 VM の停止を許容する検証・一時用途で復旧手順が検証済みなら保留し、本番化時に再評価します。",
-      "confidence": 0.72,
-      "route": "/recommendations",
-      "period": "2026-11-30 スナップショット収集時点",
-      "id": "insight-d45d1146"
-    }
-  ],
+  "aiInsights": [],
   "advisor": {
     "availability": "available",
     "message": "カテゴリ・影響度の件数は全ライフサイクルの推奨レコード数です。対応候補の内容別集計は完了・却下・延期を除外します。",
