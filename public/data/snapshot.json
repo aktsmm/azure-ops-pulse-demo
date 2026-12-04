@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.4.0",
-  "generatedAt": "2026-12-01T09:43:33.760Z",
+  "generatedAt": "2026-12-04T10:32:06.816Z",
   "mode": "AZURE",
   "freshness": {
     "state": "fresh",
     "ageMinutes": 0,
-    "lastSuccessfulCollection": "2026-12-01T09:43:33.760Z",
+    "lastSuccessfulCollection": "2026-12-04T10:32:06.816Z",
     "nextScheduledCollection": "Tuesday / Friday 06:00 JST"
   },
   "scope": {
@@ -37,7 +37,7 @@
     {
       "source": "Activity Log",
       "availability": "available",
-      "message": "7 recent Activity Log events were collected without actor or resource detail."
+      "message": "10 recent Activity Log events were collected without actor or resource detail."
     },
     {
       "source": "Defender for Cloud",
@@ -121,15 +121,15 @@
       },
       {
         "id": "event-cd198459",
-        "timestamp": "2026-11-30T21:59:22.7462951Z",
+        "timestamp": "2026-12-03T19:23:23.6937854Z",
         "severity": "info",
-        "title": "Service Health 操作を検出",
+        "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
         "route": "/overview"
       },
       {
         "id": "event-cc1982c6",
-        "timestamp": "2026-11-29T19:23:24.2583988Z",
+        "timestamp": "2026-12-03T19:23:22.6156524Z",
         "severity": "info",
         "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
@@ -137,15 +137,15 @@
       },
       {
         "id": "event-cb198133",
-        "timestamp": "2026-11-29T19:23:22.7271155Z",
+        "timestamp": "2026-12-02T10:40:47.5974231Z",
         "severity": "info",
-        "title": "管理操作を検出",
+        "title": "推奨事項操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
         "route": "/overview"
       },
       {
         "id": "event-ca197fa0",
-        "timestamp": "2026-11-27T19:23:24.1387075Z",
+        "timestamp": "2026-12-01T19:23:16.684831Z",
         "severity": "info",
         "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
@@ -154,7 +154,7 @@
       {
         "id": "event-ff907070",
         "timestamp": "現在の収集期間",
-        "severity": "warning",
+        "severity": "info",
         "title": "Service Health イベントを検出",
         "detail": "影響を受けたサブスクリプションやリソースの詳細を除き、サービス単位の状態のみを表示します。",
         "route": "/reliability"
@@ -201,9 +201,9 @@
     },
     "previous": {
       "availability": "available",
-      "approximateAmount": "約¥2.3万"
+      "approximateAmount": "約¥2.2万"
     },
-    "deltaPercent": -4.7,
+    "deltaPercent": -1.1,
     "forecast": {
       "availability": "unavailable",
       "approximateAmount": null
@@ -217,26 +217,26 @@
       {
         "name": "Azure Cognitive Search",
         "approximateAmount": "約¥1.4万",
-        "sharePercent": 65.3,
-        "deltaPercent": -4.4
+        "sharePercent": 64.2,
+        "deltaPercent": -4
       },
       {
         "name": "Load Balancer",
         "approximateAmount": "約¥3千",
-        "sharePercent": 12.3,
-        "deltaPercent": -4.3
+        "sharePercent": 12.1,
+        "deltaPercent": -3.9
       },
       {
         "name": "Foundry Tools",
         "approximateAmount": "約¥2千",
-        "sharePercent": 7.8,
-        "deltaPercent": -10.3
+        "sharePercent": 9.4,
+        "deltaPercent": 35.3
       },
       {
         "name": "Storage",
         "approximateAmount": "約¥1千",
-        "sharePercent": 4.9,
-        "deltaPercent": -1.1
+        "sharePercent": 4.8,
+        "deltaPercent": -1.4
       },
       {
         "name": "Container Registry",
@@ -247,7 +247,7 @@
       {
         "name": "Virtual Network",
         "approximateAmount": "約¥1千未満",
-        "sharePercent": 2.5,
+        "sharePercent": 2.4,
         "deltaPercent": null
       },
       {
@@ -1763,82 +1763,7 @@
       "flows": []
     }
   },
-  "aiInsights": [
-    {
-      "severity": "warning",
-      "title": "Container Apps 環境のゾーン冗長化を先に判断するか決める",
-      "observation": "「Container Apps 環境のゾーン冗長性を確認」グループは影響度「高」の推奨レコードが 2 件で、対象は同数の Container Apps 環境として特定されています。一方、Blob 復旧グループは影響度「中」のみです。",
-      "impact": "この 2 件は Blob 復旧（復旧要件）とは別の、ゾーン障害時のサービス継続という論点です。影響度「高」が 2 件あるため、本番相当かどうかで冗長化の費用と移行作業を負担すべきかが分かれます。",
-      "numericEvidence": [
-        {
-          "label": "ゾーン冗長性グループの影響度「高」件数",
-          "value": "2 件",
-          "source": "advisor.details.groups.1.impacts.High"
-        },
-        {
-          "label": "ゾーン冗長性グループの対象リソース数",
-          "value": "2 件",
-          "source": "advisor.details.groups.1.affectedResourceCount"
-        }
-      ],
-      "recommendedAction": "/recommendations で「Container Apps 環境のゾーン冗長性を確認」の手順と対象環境の種類・リージョンを読みます。実際のゾーン設定、レプリカ数、用途、許容停止時間は未収集のため、Azure ポータルと運用担当者に確認してください。本番用途なら移行方法と費用を比較し、再作成手順が確認済みの開発・検証用途なら、本番化や可用性要件の変更時に再評価する前提で保留できます。",
-      "confidence": 0.74,
-      "route": "/recommendations",
-      "period": "2026-12-01 スナップショット収集時点",
-      "id": "insight-0d8c7910"
-    },
-    {
-      "severity": "info",
-      "title": "Blob の誤削除復旧を確認する対象の範囲を決める",
-      "observation": "「Blob の誤削除・上書きからの復旧を確認」グループは影響度「中」の推奨レコードが 6 件で、対象はストレージアカウント 6 件として特定されています。Cosmos DB のバックアップ方式グループは 1 件です。",
-      "impact": "Blob グループは、Cosmos DB の 1 件に比べて対象が多く、データ復旧要件を先に確認する価値があります。ただし複製だけでは誤削除や上書きから戻せないため、保持期間の長さは保持コストとの兼ね合いになります。",
-      "numericEvidence": [
-        {
-          "label": "Blob 復旧グループの対象リソース数",
-          "value": "6 件",
-          "source": "advisor.details.groups.0.affectedResourceCount"
-        },
-        {
-          "label": "Cosmos DB バックアップグループの対象リソース数",
-          "value": "1 件",
-          "source": "advisor.details.groups.2.affectedResourceCount"
-        }
-      ],
-      "recommendedAction": "/recommendations で Blob グループの手順と対象ストレージアカウントを読み、論理的な削除の有無、保持期間、復元テストの結果は Azure ポータルで確認してください。重要データを含むなら保持期間と費用を比較して改善を検討し、再生成可能な一時データか別の検証済み復元手段がある場合は、重要データの追加時に再評価する前提で保留できます。",
-      "confidence": 0.7,
-      "route": "/recommendations",
-      "period": "2026-12-01 スナップショット収集時点",
-      "id": "insight-77a88f8e"
-    },
-    {
-      "severity": "info",
-      "title": "Azure Cognitive Search のコスト構成を先に確認するか決める",
-      "observation": "Azure Cognitive Search は構成比 65.3% で最大です。このカテゴリの前期比は -4.4% で、全体の -4.7% とほぼ同水準です。",
-      "impact": "構成比 65.3% が集中していますが、前期比 -4.4% は全体の -4.7% と近く、このカテゴリだけが突出して動いたとは読み取れません。集中は無駄の証拠ではなく、見直すなら最初に見る対象という意味です。",
-      "numericEvidence": [
-        {
-          "label": "最大カテゴリの構成比",
-          "value": "65.3%",
-          "source": "cost.categories.0.sharePercent"
-        },
-        {
-          "label": "最大カテゴリの前期比",
-          "value": "-4.4%",
-          "source": "cost.categories.0.deltaPercent"
-        },
-        {
-          "label": "全体の前期比",
-          "value": "-4.7%",
-          "source": "cost.deltaPercent"
-        }
-      ],
-      "recommendedAction": "/cost でカテゴリ別の構成比と変化率を比較し、最大の Azure Cognitive Search を最初の見直し対象にするか判断します。利用量や構成の内訳はこの画面にないため、外部確認として Azure ポータルのコスト分析（Cost Management）で当該カテゴリを確認し、費用に見合う需要があれば現状維持、そうでなければ構成の見直しを検討します。",
-      "confidence": 0.68,
-      "route": "/cost",
-      "period": "2026-12-01 スナップショット収集時点",
-      "id": "insight-88b41546"
-    }
-  ],
+  "aiInsights": [],
   "advisor": {
     "availability": "available",
     "message": "カテゴリ・影響度の件数は全ライフサイクルの推奨レコード数です。対応候補の内容別集計は完了・却下・延期を除外します。",
@@ -1872,9 +1797,9 @@
     "details": {
       "availability": "partial",
       "message": "内容は公式の種類 ID と照合した固定カタログです。影響度は期限ではありません。状態不明は未対応と断定せず、非公開の内容は Azure ポータルで確認してください。",
-      "mappedRecommendationCount": 23,
-      "withheldRecommendationCount": 8,
-      "excludedRecommendationCount": 10,
+      "mappedRecommendationCount": 27,
+      "withheldRecommendationCount": 9,
+      "excludedRecommendationCount": 5,
       "lifecycleUnknownCount": 0,
       "affectedResourceCount": null,
       "groups": [
@@ -2152,6 +2077,98 @@
         },
         {
           "resourceRefs": [
+            "res-126670b1"
+          ],
+          "targets": [
+            {
+              "resourceRef": "res-126670b1",
+              "type": "microsoft.containerregistry/registries",
+              "region": "japaneast"
+            }
+          ],
+          "scopeCounts": {
+            "resource": 1,
+            "subscription": 0,
+            "unknown": 0
+          },
+          "targetCoverage": {
+            "totalResources": 1,
+            "publishedResources": 1,
+            "unresolvedResources": 0,
+            "truncated": false
+          },
+          "id": "registry-geo-replication",
+          "category": "HighAvailability",
+          "contentStatus": "mapped",
+          "count": 1,
+          "impacts": {
+            "High": 1,
+            "Medium": 0,
+            "Low": 0,
+            "Unknown": 0
+          },
+          "affectedResourceCount": 1,
+          "resourceTypes": [
+            {
+              "type": "microsoft.containerregistry/registries",
+              "count": 1
+            }
+          ],
+          "title": "Container Registry のリージョン障害対策を確認",
+          "description": "単一リージョンに依存すると、障害時にイメージ取得や新しい展開ができなくなる可能性があります。",
+          "recommendedAction": "障害時にイメージ取得が必要なリージョンと代替経路を確認し、Premium の geo レプリケーションを復旧要件・費用と比較します。",
+          "deferWhen": "リージョン障害中の新規展開を許容範囲内で停止でき、代替取得手段を検証済みなら保留し、DR 設計変更時に再評価します。",
+          "caveat": "稼働用途・許容停止時間・復旧要件・費用は未収集です。適用可否と現在の状態を確認し、影響度だけで緊急対応を決めません。",
+          "sourceUrl": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-reference-reliability-recommendations"
+        },
+        {
+          "resourceRefs": [
+            "res-126670b1"
+          ],
+          "targets": [
+            {
+              "resourceRef": "res-126670b1",
+              "type": "microsoft.containerregistry/registries",
+              "region": "japaneast"
+            }
+          ],
+          "scopeCounts": {
+            "resource": 1,
+            "subscription": 0,
+            "unknown": 0
+          },
+          "targetCoverage": {
+            "totalResources": 1,
+            "publishedResources": 1,
+            "unresolvedResources": 0,
+            "truncated": false
+          },
+          "id": "registry-premium-tier",
+          "category": "HighAvailability",
+          "contentStatus": "mapped",
+          "count": 1,
+          "impacts": {
+            "High": 1,
+            "Medium": 0,
+            "Low": 0,
+            "Unknown": 0
+          },
+          "affectedResourceCount": 1,
+          "resourceTypes": [
+            {
+              "type": "microsoft.containerregistry/registries",
+              "count": 1
+            }
+          ],
+          "title": "Container Registry の階層と本番要件を確認",
+          "description": "必要な処理容量や復元性の機能が現在の階層にない場合、イメージ取得や展開に影響する可能性があります。",
+          "recommendedAction": "本番の同時取得数・帯域・必要な冗長化機能を確認し、Premium の機能と追加費用が要件に見合うか比較します。",
+          "deferWhen": "現行階層で負荷と復旧要件を満たすことを検証済みなら保留し、利用量や配備リージョンの増加時に再確認します。",
+          "caveat": "稼働用途・許容停止時間・復旧要件・費用は未収集です。適用可否と現在の状態を確認し、影響度だけで緊急対応を決めません。",
+          "sourceUrl": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-reference-reliability-recommendations"
+        },
+        {
+          "resourceRefs": [
             "res-048661fe"
           ],
           "targets": [
@@ -2193,6 +2210,90 @@
           "description": "レプリカが不足すると、メンテナンスや障害時のクエリ継続性に影響する可能性があります。",
           "recommendedAction": "レプリカ数とクエリ・インデックス更新の用途、必要な SLA 条件を確認し、追加レプリカの費用と継続性を比較します。",
           "deferWhen": "検索停止を許容する検証用途で、現行構成の性能と復旧を検証済みなら保留し、本番化や SLA 要件変更時に再確認します。",
+          "caveat": "稼働用途・許容停止時間・復旧要件・費用は未収集です。適用可否と現在の状態を確認し、影響度だけで緊急対応を決めません。",
+          "sourceUrl": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-reference-reliability-recommendations"
+        },
+        {
+          "resourceRefs": [],
+          "targets": [],
+          "scopeCounts": {
+            "resource": 0,
+            "subscription": 1,
+            "unknown": 0
+          },
+          "targetCoverage": {
+            "totalResources": 0,
+            "publishedResources": 0,
+            "unresolvedResources": 0,
+            "truncated": false
+          },
+          "id": "service-health-alert",
+          "category": "HighAvailability",
+          "contentStatus": "mapped",
+          "count": 1,
+          "impacts": {
+            "High": 1,
+            "Medium": 0,
+            "Low": 0,
+            "Unknown": 0
+          },
+          "affectedResourceCount": null,
+          "resourceTypes": [
+            {
+              "type": "microsoft.subscriptions/subscriptions",
+              "count": 1
+            }
+          ],
+          "title": "Service Health の通知経路を確認",
+          "description": "サービス障害や計画メンテナンスを担当者が認識できないと、初動が遅れる可能性があります。",
+          "recommendedAction": "対象サービス・リージョンを選び、Service Health アラートの有無、受信担当、通知テストを確認します。",
+          "deferWhen": "同等の通知と担当者への連絡経路が検証済みなら、新規作成を保留し、対象範囲の変更時に再確認します。",
+          "caveat": "稼働用途・許容停止時間・復旧要件・費用は未収集です。適用可否と現在の状態を確認し、影響度だけで緊急対応を決めません。",
+          "sourceUrl": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-reference-reliability-recommendations"
+        },
+        {
+          "resourceRefs": [
+            "res-220853c2"
+          ],
+          "targets": [
+            {
+              "resourceRef": "res-220853c2",
+              "type": "microsoft.storage/storageaccounts",
+              "region": "eastasia"
+            }
+          ],
+          "scopeCounts": {
+            "resource": 1,
+            "subscription": 0,
+            "unknown": 0
+          },
+          "targetCoverage": {
+            "totalResources": 1,
+            "publishedResources": 1,
+            "unresolvedResources": 0,
+            "truncated": false
+          },
+          "id": "storage-tls-version",
+          "category": "HighAvailability",
+          "contentStatus": "mapped",
+          "count": 1,
+          "impacts": {
+            "High": 1,
+            "Medium": 0,
+            "Low": 0,
+            "Unknown": 0
+          },
+          "affectedResourceCount": 1,
+          "resourceTypes": [
+            {
+              "type": "microsoft.storage/storageaccounts",
+              "count": 1
+            }
+          ],
+          "title": "Storage の TLS 設定と接続互換性を確認",
+          "description": "古い TLS に依存するクライアントは、サービスの対応変更時に接続できなくなる可能性があります。",
+          "recommendedAction": "最小 TLS 設定とクライアントの実接続バージョンを確認し、公式の適用条件・日程と照合して互換性テストを計画します。",
+          "deferWhen": "対応済み TLS で全接続を検証し、対象外または解消済みと確認できた場合だけ変更を保留し、状態を再確認します。",
           "caveat": "稼働用途・許容停止時間・復旧要件・費用は未収集です。適用可否と現在の状態を確認し、影響度だけで緊急対応を決めません。",
           "sourceUrl": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-reference-reliability-recommendations"
         },
@@ -2426,31 +2527,31 @@
             }
           ],
           "scopeCounts": {
-            "resource": 6,
+            "resource": 7,
             "subscription": 0,
             "unknown": 0
           },
           "targetCoverage": {
-            "totalResources": 6,
+            "totalResources": 5,
             "publishedResources": 4,
-            "unresolvedResources": 2,
+            "unresolvedResources": 1,
             "truncated": false
           },
           "id": "withheld-highavailability",
           "category": "HighAvailability",
           "contentStatus": "withheld",
-          "count": 6,
+          "count": 7,
           "impacts": {
-            "High": 5,
+            "High": 6,
             "Medium": 1,
             "Low": 0,
             "Unknown": 0
           },
-          "affectedResourceCount": 6,
+          "affectedResourceCount": 5,
           "resourceTypes": [
             {
               "type": "other",
-              "count": 6
+              "count": 7
             }
           ],
           "title": "内容未分類の推奨事項",
