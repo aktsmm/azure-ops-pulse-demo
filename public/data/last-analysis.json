@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.4.0",
-  "generatedAt": "2026-12-04T10:32:06.816Z",
+  "generatedAt": "2026-12-08T07:00:09.175Z",
   "mode": "AZURE",
   "freshness": {
     "state": "fresh",
     "ageMinutes": 0,
-    "lastSuccessfulCollection": "2026-12-04T10:32:06.816Z",
+    "lastSuccessfulCollection": "2026-12-08T07:00:09.175Z",
     "nextScheduledCollection": "Tuesday / Friday 06:00 JST"
   },
   "scope": {
@@ -22,7 +22,7 @@
     {
       "source": "Cost Management",
       "availability": "available",
-      "message": "Current and prior comparable rounded JPY periods were collected from 12 and 11 records."
+      "message": "Current and prior comparable rounded JPY periods were collected from 12 and 12 records."
     },
     {
       "source": "Resource Health",
@@ -121,15 +121,15 @@
       },
       {
         "id": "event-cd198459",
-        "timestamp": "2026-12-03T19:23:23.6937854Z",
+        "timestamp": "2026-12-07T19:41:05.6769962Z",
         "severity": "info",
-        "title": "管理操作を検出",
+        "title": "Service Health 操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
         "route": "/overview"
       },
       {
         "id": "event-cc1982c6",
-        "timestamp": "2026-12-03T19:23:22.6156524Z",
+        "timestamp": "2026-12-07T19:23:47.4554179Z",
         "severity": "info",
         "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
@@ -137,15 +137,15 @@
       },
       {
         "id": "event-cb198133",
-        "timestamp": "2026-12-02T10:40:47.5974231Z",
+        "timestamp": "2026-12-07T19:23:46.5804442Z",
         "severity": "info",
-        "title": "推奨事項操作を検出",
+        "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
         "route": "/overview"
       },
       {
         "id": "event-ca197fa0",
-        "timestamp": "2026-12-01T19:23:16.684831Z",
+        "timestamp": "2026-12-05T19:23:41.5837053Z",
         "severity": "info",
         "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
@@ -154,7 +154,7 @@
       {
         "id": "event-ff907070",
         "timestamp": "現在の収集期間",
-        "severity": "info",
+        "severity": "warning",
         "title": "Service Health イベントを検出",
         "detail": "影響を受けたサブスクリプションやリソースの詳細を除き、サービス単位の状態のみを表示します。",
         "route": "/reliability"
@@ -203,7 +203,7 @@
       "availability": "available",
       "approximateAmount": "約¥2.2万"
     },
-    "deltaPercent": -1.1,
+    "deltaPercent": 0.9,
     "forecast": {
       "availability": "unavailable",
       "approximateAmount": null
@@ -217,26 +217,26 @@
       {
         "name": "Azure Cognitive Search",
         "approximateAmount": "約¥1.4万",
-        "sharePercent": 64.2,
-        "deltaPercent": -4
+        "sharePercent": 64.3,
+        "deltaPercent": -3.5
       },
       {
         "name": "Load Balancer",
         "approximateAmount": "約¥3千",
         "sharePercent": 12.1,
-        "deltaPercent": -3.9
+        "deltaPercent": -3.5
       },
       {
         "name": "Foundry Tools",
         "approximateAmount": "約¥2千",
         "sharePercent": 9.4,
-        "deltaPercent": 35.3
+        "deltaPercent": 82.6
       },
       {
         "name": "Storage",
         "approximateAmount": "約¥1千",
         "sharePercent": 4.8,
-        "deltaPercent": -1.4
+        "deltaPercent": -1.8
       },
       {
         "name": "Container Registry",
@@ -1765,65 +1765,88 @@
   },
   "aiInsights": [
     {
-      "severity": "info",
-      "title": "Azure Cognitive Search の集中とFoundry Tools の増加のどちらを先に確認するか決める",
-      "observation": "Azure Cognitive Search が費用の 64.2% を占め、前期間比は -4% です。一方 Foundry Tools は +35.3% で、全体の -1.1% と逆方向に動いています。",
-      "impact": "全体はほぼ横ばいですが、Foundry Tools の +35.3% は全体の -1.1% と逆方向の変動です。Azure Cognitive Search の 64.2% は集中を示すだけで無駄の証拠ではなく、増加側の Foundry Tools が確認候補になります。",
+      "severity": "warning",
+      "title": "Container Apps 環境のゾーン冗長性を要件に照らして判断する",
+      "observation": "Azure アドバイザーの「Container Apps 環境のゾーン冗長性を確認」グループは、影響度が高の推奨 2 件が japaneast の Container Apps 環境 2 件に対応しています。",
+      "impact": "高影響度が 2 件すべてを占めるため、中影響度中心の他グループより先にゾーン障害時の継続要件を確認する価値があります。ただし稼働用途と許容停止時間は未収集で、緊急性や実際のゾーン設定は不明です。",
       "numericEvidence": [
         {
-          "label": "費用の構成比（Azure Cognitive Search）",
-          "value": "64.2%",
-          "source": "cost.categories.0.sharePercent"
+          "label": "高影響度の推奨件数",
+          "value": "2 件",
+          "source": "advisor.details.groups.1.impacts.High"
         },
         {
-          "label": "Azure Cognitive Search の前期間比",
-          "value": "-4%",
-          "source": "cost.categories.0.deltaPercent"
-        },
-        {
-          "label": "Foundry Tools の前期間比",
-          "value": "+35.3%",
-          "source": "cost.categories.2.deltaPercent"
-        },
-        {
-          "label": "全体の前期間比",
-          "value": "-1.1%",
-          "source": "cost.deltaPercent"
+          "label": "対象リソース数",
+          "value": "2 件",
+          "source": "advisor.details.groups.1.affectedResourceCount"
         }
       ],
-      "recommendedAction": "/cost でカテゴリ別の構成比と変化率を比較し、増加が目立つ Foundry Tools を優先するか、構成比の大きい Azure Cognitive Search を優先するか決めます。使用量や増加の原因はこのページでは未収集のため、外部確認として Azure ポータルのコスト分析で Foundry Tools の内訳を確認し、意図した利用増であれば保留、想定外なら担当者へ確認します。",
-      "confidence": 0.72,
-      "route": "/cost",
-      "period": "2026-12-04 スナップショット収集時点",
-      "id": "insight-7f59bd98"
+      "recommendedAction": "/recommendations で当該グループのガイドと公開された対象 2 環境を確認し、実際のゾーン設定・レプリカ数・許容停止時間は Azure ポータルと運用担当者に確認します。本番または可用性要件ありなら移行方法と費用を比較して検討し、再作成手順が確認済みの開発・検証用途なら本番化時の再評価を条件に保留します。",
+      "confidence": 0.74,
+      "route": "/recommendations",
+      "period": "2026-12-08 スナップショット収集時点",
+      "id": "insight-a0191aaf"
     },
     {
-      "severity": "warning",
-      "title": "Blob の復旧要件と Container Apps のゾーン冗長性のどちらを先に検討するか決める",
-      "observation": "推奨事項の Blob 誤削除・上書き復旧のグループは Storage アカウント 6 件が対象で影響度は中、Container Apps 環境のゾーン冗長性のグループは 2 件で影響度は高です。前者はデータ復旧、後者はゾーン障害時のサービス継続という別の懸念です。",
-      "impact": "Blob グループは 6 件でデータ復旧の確認範囲が広く、Container Apps グループは 2 件ながら影響度が高です。影響度は期限ではなく、用途や復旧要件が未確認の間はどちらも安全とは判断できません。",
+      "severity": "info",
+      "title": "Blob 誤削除からの復旧要件を確認してから保護設定を判断する",
+      "observation": "Azure アドバイザーの「Blob の誤削除・上書きからの復旧を確認」グループは、ストレージ アカウント 6 件を対象とし、いずれも影響度は中です。",
+      "impact": "対象 6 件は複数のストレージ アカウントにまたがるため、個別判断より復旧要件を先にそろえると判断が揃います。論理削除の有無・保持期間・データの重要度は未収集です。",
       "numericEvidence": [
         {
-          "label": "Blob グループの対象リソース数",
+          "label": "対象リソース数",
           "value": "6 件",
           "source": "advisor.details.groups.0.affectedResourceCount"
         },
         {
-          "label": "Container Apps グループの対象リソース数",
-          "value": "2 件",
-          "source": "advisor.details.groups.1.affectedResourceCount"
-        },
-        {
-          "label": "Container Apps グループの影響度が高い件数",
-          "value": "2 件",
-          "source": "advisor.details.groups.1.impacts.High"
+          "label": "中影響度の推奨件数",
+          "value": "6 件",
+          "source": "advisor.details.groups.0.impacts.Medium"
         }
       ],
-      "recommendedAction": "/recommendations で両グループのガイドと公開済みの対象リソースを読み、論理的な削除の保持期間・復元テスト・ゾーン設定・レプリカ数の実際の状態は外部確認として Azure ポータルと運用担当者に確認します。本番データや可用性要件があれば対応を検討し、再生成可能な一時データや再作成手順が確認済みの検証用途であれば、本番化時の再評価を条件に保留します。",
+      "recommendedAction": "/recommendations でガイドと公開された対象アカウントを確認し、論理削除の有効状態・保持期間・復元テスト結果・データの重要度は Azure ポータルと運用担当者に確認します。重要データがあれば保持コストと比較して設定を検討し、再生成可能な一時データか検証済みの別復元手段があれば保留します。",
       "confidence": 0.7,
       "route": "/recommendations",
-      "period": "2026-12-04 スナップショット収集時点",
-      "id": "insight-e0f791fc"
+      "period": "2026-12-08 スナップショット収集時点",
+      "id": "insight-05223945"
+    },
+    {
+      "severity": "info",
+      "title": "コスト確認は Azure Cognitive Search の集中と Foundry Tools の急増のどちらを優先するか決める",
+      "observation": "Azure Cognitive Search が構成比の最大で減少している一方、構成比の小さい Foundry Tools は前期間比で大きく増加しています。全体の変化は小さい水準です。",
+      "impact": "全体の前期間比は +0.9% と小さく、+82.6% の Foundry Tools と -3.5% の最大カテゴリが相殺している可能性があります。ただし構成比は無駄を示さず、このダッシュボードには使用量や原因の情報がありません。",
+      "numericEvidence": [
+        {
+          "label": "最大カテゴリの構成比",
+          "value": "64.3%",
+          "source": "cost.categories.0.sharePercent"
+        },
+        {
+          "label": "最大カテゴリの前期間比",
+          "value": "-3.5%",
+          "source": "cost.categories.0.deltaPercent"
+        },
+        {
+          "label": "増加カテゴリの構成比",
+          "value": "9.4%",
+          "source": "cost.categories.2.sharePercent"
+        },
+        {
+          "label": "増加カテゴリの前期間比",
+          "value": "+82.6%",
+          "source": "cost.categories.2.deltaPercent"
+        },
+        {
+          "label": "全体の前期間比",
+          "value": "+0.9%",
+          "source": "cost.deltaPercent"
+        }
+      ],
+      "recommendedAction": "/cost で上記のカテゴリ別変化と全体変化を比較し、まず Foundry Tools を確認対象にします。増加理由は使用量が未収集のため、外部確認として Azure ポータルのコスト分析で同カテゴリを分解して確認します。Azure Cognitive Search は構成比が大きいため、継続利用の妥当性を運用担当者に確認します。",
+      "confidence": 0.72,
+      "route": "/cost",
+      "period": "2026-12-08 スナップショット収集時点",
+      "id": "insight-d32b1397"
     }
   ],
   "advisor": {

@@ -1763,7 +1763,92 @@
       "flows": []
     }
   },
-  "aiInsights": [],
+  "aiInsights": [
+    {
+      "severity": "warning",
+      "title": "Container Apps 環境のゾーン冗長性を要件に照らして判断する",
+      "observation": "Azure アドバイザーの「Container Apps 環境のゾーン冗長性を確認」グループは、影響度が高の推奨 2 件が japaneast の Container Apps 環境 2 件に対応しています。",
+      "impact": "高影響度が 2 件すべてを占めるため、中影響度中心の他グループより先にゾーン障害時の継続要件を確認する価値があります。ただし稼働用途と許容停止時間は未収集で、緊急性や実際のゾーン設定は不明です。",
+      "numericEvidence": [
+        {
+          "label": "高影響度の推奨件数",
+          "value": "2 件",
+          "source": "advisor.details.groups.1.impacts.High"
+        },
+        {
+          "label": "対象リソース数",
+          "value": "2 件",
+          "source": "advisor.details.groups.1.affectedResourceCount"
+        }
+      ],
+      "recommendedAction": "/recommendations で当該グループのガイドと公開された対象 2 環境を確認し、実際のゾーン設定・レプリカ数・許容停止時間は Azure ポータルと運用担当者に確認します。本番または可用性要件ありなら移行方法と費用を比較して検討し、再作成手順が確認済みの開発・検証用途なら本番化時の再評価を条件に保留します。",
+      "confidence": 0.74,
+      "route": "/recommendations",
+      "period": "2026-12-08 スナップショット収集時点",
+      "id": "insight-a0191aaf"
+    },
+    {
+      "severity": "info",
+      "title": "Blob 誤削除からの復旧要件を確認してから保護設定を判断する",
+      "observation": "Azure アドバイザーの「Blob の誤削除・上書きからの復旧を確認」グループは、ストレージ アカウント 6 件を対象とし、いずれも影響度は中です。",
+      "impact": "対象 6 件は複数のストレージ アカウントにまたがるため、個別判断より復旧要件を先にそろえると判断が揃います。論理削除の有無・保持期間・データの重要度は未収集です。",
+      "numericEvidence": [
+        {
+          "label": "対象リソース数",
+          "value": "6 件",
+          "source": "advisor.details.groups.0.affectedResourceCount"
+        },
+        {
+          "label": "中影響度の推奨件数",
+          "value": "6 件",
+          "source": "advisor.details.groups.0.impacts.Medium"
+        }
+      ],
+      "recommendedAction": "/recommendations でガイドと公開された対象アカウントを確認し、論理削除の有効状態・保持期間・復元テスト結果・データの重要度は Azure ポータルと運用担当者に確認します。重要データがあれば保持コストと比較して設定を検討し、再生成可能な一時データか検証済みの別復元手段があれば保留します。",
+      "confidence": 0.7,
+      "route": "/recommendations",
+      "period": "2026-12-08 スナップショット収集時点",
+      "id": "insight-05223945"
+    },
+    {
+      "severity": "info",
+      "title": "コスト確認は Azure Cognitive Search の集中と Foundry Tools の急増のどちらを優先するか決める",
+      "observation": "Azure Cognitive Search が構成比の最大で減少している一方、構成比の小さい Foundry Tools は前期間比で大きく増加しています。全体の変化は小さい水準です。",
+      "impact": "全体の前期間比は +0.9% と小さく、+82.6% の Foundry Tools と -3.5% の最大カテゴリが相殺している可能性があります。ただし構成比は無駄を示さず、このダッシュボードには使用量や原因の情報がありません。",
+      "numericEvidence": [
+        {
+          "label": "最大カテゴリの構成比",
+          "value": "64.3%",
+          "source": "cost.categories.0.sharePercent"
+        },
+        {
+          "label": "最大カテゴリの前期間比",
+          "value": "-3.5%",
+          "source": "cost.categories.0.deltaPercent"
+        },
+        {
+          "label": "増加カテゴリの構成比",
+          "value": "9.4%",
+          "source": "cost.categories.2.sharePercent"
+        },
+        {
+          "label": "増加カテゴリの前期間比",
+          "value": "+82.6%",
+          "source": "cost.categories.2.deltaPercent"
+        },
+        {
+          "label": "全体の前期間比",
+          "value": "+0.9%",
+          "source": "cost.deltaPercent"
+        }
+      ],
+      "recommendedAction": "/cost で上記のカテゴリ別変化と全体変化を比較し、まず Foundry Tools を確認対象にします。増加理由は使用量が未収集のため、外部確認として Azure ポータルのコスト分析で同カテゴリを分解して確認します。Azure Cognitive Search は構成比が大きいため、継続利用の妥当性を運用担当者に確認します。",
+      "confidence": 0.72,
+      "route": "/cost",
+      "period": "2026-12-08 スナップショット収集時点",
+      "id": "insight-d32b1397"
+    }
+  ],
   "advisor": {
     "availability": "available",
     "message": "カテゴリ・影響度の件数は全ライフサイクルの推奨レコード数です。対応候補の内容別集計は完了・却下・延期を除外します。",
