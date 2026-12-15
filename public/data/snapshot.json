@@ -1763,7 +1763,69 @@
       "flows": []
     }
   },
-  "aiInsights": [],
+  "aiInsights": [
+    {
+      "severity": "warning",
+      "title": "Foundry Tools の費用急増を先に確認するか判断する",
+      "observation": "Foundry Tools の前期比は +98.2% で、全体の変化 +1.5% と大きく乖離しています。一方、構成比が最大の Azure Cognitive Search は前期比が減少しています。",
+      "impact": "全体の変化が小さいのは Azure Cognitive Search などの減少が Foundry Tools の増加を相殺している可能性があり、全体値だけでは増加が見えにくくなります。ただし構成比は 10.6% にとどまり、無駄や原因の証拠ではありません。",
+      "numericEvidence": [
+        {
+          "label": "Foundry Tools の前期比変化率",
+          "value": "+98.2%",
+          "source": "cost.categories.2.deltaPercent"
+        },
+        {
+          "label": "全体の前期比変化率",
+          "value": "+1.5%",
+          "source": "cost.deltaPercent"
+        },
+        {
+          "label": "Foundry Tools の構成比",
+          "value": "10.6%",
+          "source": "cost.categories.2.sharePercent"
+        },
+        {
+          "label": "Azure Cognitive Search の前期比変化率",
+          "value": "-3.9%",
+          "source": "cost.categories.0.deltaPercent"
+        }
+      ],
+      "recommendedAction": "/cost でカテゴリ別の変化率と全体の変化を比較し、Foundry Tools を優先して見るか、構成比の大きい Azure Cognitive Search 側を見るか決めます。増加の原因（新規リソースや利用量）は /cost では未収集のため、外部確認として Azure ポータルのコスト分析で Foundry Tools を絞り込み、運用担当者に意図した利用かを確認してください。意図した変更なら保留し、次回収集で変化が続くなら再評価します。",
+      "confidence": 0.72,
+      "route": "/cost",
+      "period": "2026-12-16 スナップショット収集時点",
+      "id": "insight-b1e4ac64"
+    },
+    {
+      "severity": "warning",
+      "title": "Container Apps 環境のゾーン冗長性を優先確認するか判断する",
+      "observation": "推奨事項の Container Apps 環境のゾーン冗長性グループは、影響度が最も高い区分の記録が対象の環境に集中しています。Blob 復旧グループは中程度の影響度で、懸念が可用性継続とデータ復旧で異なります。",
+      "impact": "ゾーン障害時に稼働継続できない懸念は、Blob の誤削除復旧とは別の判断です。対象は 2 件と少数ですが、その 2 件とも最も高い影響度の記録であり、本番用途なら先に判断する価値があります。",
+      "numericEvidence": [
+        {
+          "label": "ゾーン冗長性グループの対象リソース数",
+          "value": "2 件",
+          "source": "advisor.details.groups.1.affectedResourceCount"
+        },
+        {
+          "label": "ゾーン冗長性グループの最高影響度の件数",
+          "value": "2 件",
+          "source": "advisor.details.groups.1.impacts.High"
+        },
+        {
+          "label": "Blob 復旧グループの中程度影響度の件数",
+          "value": "6 件",
+          "source": "advisor.details.groups.0.impacts.Medium"
+        }
+      ],
+      "recommendedAction": "/recommendations で「Container Apps 環境のゾーン冗長性を確認」のガイドと公開済みの対象環境を読み、現在のゾーン設定・レプリカ数・許容停止時間は未収集のため、外部確認として Azure ポータルと運用担当者で確認します。本番用途で要件を満たさない場合は移行方法と費用を比較し、再作成手順が確認済みの開発・検証用途なら保留して本番化時に再評価します。",
+      "confidence": 0.7,
+      "route": "/recommendations",
+      "period": "2026-12-16 スナップショット収集時点",
+      "id": "insight-2fa3a72d"
+    }
+  ],
   "advisor": {
     "availability": "available",
     "message": "カテゴリ・影響度の件数は全ライフサイクルの推奨レコード数です。対応候補の内容別集計は完了・却下・延期を除外します。",
