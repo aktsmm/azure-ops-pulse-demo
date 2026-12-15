@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.4.0",
-  "generatedAt": "2026-12-11T10:48:24.302Z",
+  "generatedAt": "2026-12-15T15:16:09.576Z",
   "mode": "AZURE",
   "freshness": {
     "state": "fresh",
     "ageMinutes": 0,
-    "lastSuccessfulCollection": "2026-12-11T10:48:24.302Z",
+    "lastSuccessfulCollection": "2026-12-15T15:16:09.576Z",
     "nextScheduledCollection": "Tuesday / Friday 06:00 JST"
   },
   "scope": {
@@ -32,12 +32,12 @@
     {
       "source": "Service Health",
       "availability": "available",
-      "message": "Service Health returned 8 events in aggregate."
+      "message": "Service Health returned 9 events in aggregate."
     },
     {
       "source": "Activity Log",
       "availability": "available",
-      "message": "8 recent Activity Log events were collected without actor or resource detail."
+      "message": "18 recent Activity Log events were collected without actor or resource detail."
     },
     {
       "source": "Defender for Cloud",
@@ -121,7 +121,7 @@
       },
       {
         "id": "event-cd198459",
-        "timestamp": "2026-12-10T20:35:06.3069652Z",
+        "timestamp": "2026-12-14T05:26:39.6002476Z",
         "severity": "info",
         "title": "Service Health 操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
@@ -129,24 +129,24 @@
       },
       {
         "id": "event-cc1982c6",
-        "timestamp": "2026-12-09T19:23:47.2332857Z",
-        "severity": "info",
-        "title": "管理操作を検出",
+        "timestamp": "2026-12-14T02:54:09.9522298Z",
+        "severity": "critical",
+        "title": "Service Health 操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
         "route": "/overview"
       },
       {
         "id": "event-cb198133",
-        "timestamp": "2026-12-09T19:23:46.3895513Z",
-        "severity": "info",
-        "title": "管理操作を検出",
+        "timestamp": "2026-12-14T02:10:56.8003485Z",
+        "severity": "critical",
+        "title": "Service Health 操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
         "route": "/overview"
       },
       {
         "id": "event-ca197fa0",
-        "timestamp": "2026-12-07T19:41:05.6769962Z",
-        "severity": "info",
+        "timestamp": "2026-12-14T00:15:13.9285416Z",
+        "severity": "critical",
         "title": "Service Health 操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
         "route": "/overview"
@@ -201,9 +201,9 @@
     },
     "previous": {
       "availability": "available",
-      "approximateAmount": "約¥2.3万"
+      "approximateAmount": "約¥2.2万"
     },
-    "deltaPercent": -1.7,
+    "deltaPercent": 1.5,
     "forecast": {
       "availability": "unavailable",
       "approximateAmount": null
@@ -217,26 +217,26 @@
       {
         "name": "Azure Cognitive Search",
         "approximateAmount": "約¥1.4万",
-        "sharePercent": 62.9,
-        "deltaPercent": -4.1
+        "sharePercent": 63.4,
+        "deltaPercent": -3.9
       },
       {
         "name": "Load Balancer",
         "approximateAmount": "約¥3千",
-        "sharePercent": 11.9,
-        "deltaPercent": -3.9
+        "sharePercent": 12,
+        "deltaPercent": -3.8
       },
       {
         "name": "Foundry Tools",
-        "approximateAmount": "約¥3千",
-        "sharePercent": 11.3,
-        "deltaPercent": 22.8
+        "approximateAmount": "約¥2千",
+        "sharePercent": 10.6,
+        "deltaPercent": 98.2
       },
       {
         "name": "Storage",
         "approximateAmount": "約¥1千",
         "sharePercent": 4.7,
-        "deltaPercent": -2.8
+        "deltaPercent": -3.4
       },
       {
         "name": "Container Registry",
@@ -1457,9 +1457,9 @@
     },
     "serviceHealth": {
       "availability": "available",
-      "message": "Service Health reported 8 events in aggregate (7 active, 1 resolved).",
-      "activeEvents": 7,
-      "resolvedEvents": 1,
+      "message": "Service Health reported 9 events in aggregate (6 active, 3 resolved).",
+      "activeEvents": 6,
+      "resolvedEvents": 3,
       "categories": [
         {
           "label": "正常性アドバイザリ",
@@ -1467,7 +1467,7 @@
         },
         {
           "label": "サービスの問題",
-          "count": 1
+          "count": 2
         },
         {
           "label": "計画メンテナンス",
@@ -1763,82 +1763,7 @@
       "flows": []
     }
   },
-  "aiInsights": [
-    {
-      "severity": "warning",
-      "title": "Container Apps 環境のゾーン冗長性を維持するか保留するかを決める",
-      "observation": "推奨事項の「Container Apps 環境のゾーン冗長性を確認」グループは、高影響の推奨が 2 件あり、対象は japaneast のマネージド環境 2 件として参照が一致しています。",
-      "impact": "高影響 2 件はこの 2 環境に集中しており、ガイドによると単一ゾーン依存ならゾーン障害時に稼働継続できない可能性があります。ただし用途や停止許容は未収集で、実際のゾーン設定も未観測です。",
-      "numericEvidence": [
-        {
-          "label": "高影響の推奨件数",
-          "value": "2 件",
-          "source": "advisor.details.groups.1.impacts.High"
-        },
-        {
-          "label": "対象リソース数",
-          "value": "2 件",
-          "source": "advisor.details.groups.1.affectedResourceCount"
-        }
-      ],
-      "recommendedAction": "/recommendations で当該グループのガイドと対象の 2 環境を確認し、実際のゾーン設定・レプリカ数・用途と停止許容は未収集のため Azure ポータルと運用担当者に確認する。本番または可用性要件があれば移行方法と費用を比較し、再作成手順が確認済みの開発・検証用途なら要件変更時の再評価を条件に保留する。",
-      "confidence": 0.75,
-      "route": "/recommendations",
-      "period": "2026-12-11 スナップショット収集時点",
-      "id": "insight-ca64610c"
-    },
-    {
-      "severity": "info",
-      "title": "Blob の復旧手段を確認し、不要なら保留条件を決める",
-      "observation": "推奨事項の「Blob の誤削除・上書きからの復旧を確認」グループは、ストレージアカウント 6 件が対象で、参照は全件が公開済みです。",
-      "impact": "6 件のストレージアカウントで、誤削除や上書きからの復旧に必要な保持期間が要件に合うか未確認です。実際の論理削除設定とデータの重要度は未収集です。",
-      "numericEvidence": [
-        {
-          "label": "対象リソース数",
-          "value": "6 件",
-          "source": "advisor.details.groups.0.affectedResourceCount"
-        }
-      ],
-      "recommendedAction": "/recommendations で当該グループのガイドと対象 6 件を確認し、論理削除の保持期間・復元テスト結果・データの再生成可否は未収集のため Azure ポータルとデータ所有者に確認する。要件を満たさなければ保持設定と保持コストを比較して変更を検討し、再生成可能な一時データや別の検証済み復元手段があれば保留する。",
-      "confidence": 0.72,
-      "route": "/recommendations",
-      "period": "2026-12-11 スナップショット収集時点",
-      "id": "insight-98af061e"
-    },
-    {
-      "severity": "info",
-      "title": "コストは Foundry Tools の増加と Azure Cognitive Search の集中のどちらを先に見るか決める",
-      "observation": "全体は前期比 -1.7% ですが、Foundry Tools は +22.8% と増加し、Azure Cognitive Search は構成比 62.9% で -4.1% です。",
-      "impact": "全体が -1.7% 減少する中で Foundry Tools だけが +22.8% と大きく増加しているため、増加の確認先として優先度が高いです。一方 Azure Cognitive Search は構成比が大きいものの減少しており、集中は無駄を意味しません。",
-      "numericEvidence": [
-        {
-          "label": "全体の前期比",
-          "value": "-1.7%",
-          "source": "cost.deltaPercent"
-        },
-        {
-          "label": "Foundry Tools の前期比",
-          "value": "+22.8%",
-          "source": "cost.categories.2.deltaPercent"
-        },
-        {
-          "label": "検索サービスカテゴリの構成比",
-          "value": "62.9%",
-          "source": "cost.categories.0.sharePercent"
-        },
-        {
-          "label": "検索サービスカテゴリの前期比",
-          "value": "-4.1%",
-          "source": "cost.categories.0.deltaPercent"
-        }
-      ],
-      "recommendedAction": "/cost でカテゴリ別の増減を比較したうえで、増加理由は使用量が未収集のため Azure ポータルのコスト分析で Foundry Tools を確認し、利用増か構成変更かを判断する。Azure Cognitive Search は構成比の高さのみで削減対象とせず、必要時に同じ場所で内訳を確認する。",
-      "confidence": 0.7,
-      "route": "/cost",
-      "period": "2026-12-11 スナップショット収集時点",
-      "id": "insight-2be4a500"
-    }
-  ],
+  "aiInsights": [],
   "advisor": {
     "availability": "available",
     "message": "カテゴリ・影響度の件数は全ライフサイクルの推奨レコード数です。対応候補の内容別集計は完了・却下・延期を除外します。",
@@ -1846,7 +1771,7 @@
       {
         "category": "HighAvailability",
         "impact": "High",
-        "count": 23
+        "count": 22
       },
       {
         "category": "HighAvailability",
@@ -1874,7 +1799,7 @@
       "message": "内容は公式の種類 ID と照合した固定カタログです。影響度は期限ではありません。状態不明は未対応と断定せず、非公開の内容は Azure ポータルで確認してください。",
       "mappedRecommendationCount": 27,
       "withheldRecommendationCount": 9,
-      "excludedRecommendationCount": 5,
+      "excludedRecommendationCount": 4,
       "lifecycleUnknownCount": 0,
       "affectedResourceCount": null,
       "groups": [
