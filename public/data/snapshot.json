@@ -1763,7 +1763,87 @@
       "flows": []
     }
   },
-  "aiInsights": [],
+  "aiInsights": [
+    {
+      "severity": "warning",
+      "title": "Container Apps 環境のゾーン冗長性を現行要件で維持するか判断する",
+      "observation": "Azure Advisor の「Container Apps 環境のゾーン冗長性を確認」グループは、影響度「高」の推奨が 2 件、対象リソースが 2 件で、公開済みの対象はいずれも japaneast の microsoft.app/managedenvironments です。",
+      "impact": "影響度「高」の 2 件は、単一ゾーン依存の場合にゾーン障害でアプリが継続できない可能性がある論点です。ただし用途・許容停止時間・現在のゾーン設定は未収集のため、緊急度や障害の発生は確定できません。",
+      "numericEvidence": [
+        {
+          "label": "ゾーン冗長性グループの影響度高の推奨件数",
+          "value": "2 件",
+          "source": "advisor.details.groups.1.impacts.High"
+        },
+        {
+          "label": "ゾーン冗長性グループの対象リソース数",
+          "value": "2 件",
+          "source": "advisor.details.groups.1.affectedResourceCount"
+        }
+      ],
+      "recommendedAction": "/recommendations で「Container Apps 環境のゾーン冗長性を確認」の手引きと公開済み対象 2 環境を確認し、実際のゾーン設定・レプリカ数・用途・許容停止時間は未収集のため外部確認として Azure ポータルと運用担当者に確認する。本番相当で停止を許容できなければ移行方法と費用を比較して進め、再作成手順が確認済みの開発・検証用途なら、本番化や可用性要件の変更を再評価条件として保留する。",
+      "confidence": 0.8,
+      "route": "/recommendations",
+      "period": "2026-12-18 スナップショット収集時点",
+      "id": "insight-6184ed81"
+    },
+    {
+      "severity": "info",
+      "title": "ストレージアカウントの Blob 誤削除・上書きからの復旧要件を確認する",
+      "observation": "Azure Advisor の「Blob の誤削除・上書きからの復旧を確認」グループは、推奨 6 件が対象リソース 6 件に対応し、すべて microsoft.storage/storageaccounts として公開されています。",
+      "impact": "データの複製だけでは誤削除や上書きから戻せないため、6 件のストレージアカウントそれぞれで保持期間が要件に合うかが論点です。実際の論理的な削除の設定、データの重要度は未収集で、影響度「中」だけで後回しにはできません。",
+      "numericEvidence": [
+        {
+          "label": "Blob 復旧グループの推奨件数",
+          "value": "6 件",
+          "source": "advisor.details.groups.0.count"
+        },
+        {
+          "label": "Blob 復旧グループの対象リソース数",
+          "value": "6 件",
+          "source": "advisor.details.groups.0.affectedResourceCount"
+        }
+      ],
+      "recommendedAction": "/recommendations で当該グループの手引きと公開済みの対象アカウントを確認し、論理的な削除の有効状態・保持期間・復元テストの実績は未収集のため、外部確認として Azure ポータルのストレージアカウント設定と運用担当者に確認する。重要データがあり要件を満たさなければ保持設定の有効化と保持コストを比較して進め、再生成可能な一時データや検証済みの別の復元手段がある場合は、重要データ追加時の再評価を条件に保留する。",
+      "confidence": 0.75,
+      "route": "/recommendations",
+      "period": "2026-12-18 スナップショット収集時点",
+      "id": "insight-b83682bb"
+    },
+    {
+      "severity": "info",
+      "title": "コスト増の Foundry Tools と最大構成比の Azure Cognitive Search のどちらから確認するか決める",
+      "observation": "全体の変化率は小幅な減少ですが、Foundry Tools は大きく増加しています。一方、Azure Cognitive Search は構成比が最大で、変化率は減少です。",
+      "impact": "全体の変化率が -0.8% に収まる一方で Foundry Tools は +61.1% のため、増加カテゴリの内訳確認が先です。ただし構成比は集中を示すだけで無駄の証拠ではなく、増加の原因もこのダッシュボードでは確定できません。",
+      "numericEvidence": [
+        {
+          "label": "全体のコスト変化率",
+          "value": "-0.8%",
+          "source": "cost.deltaPercent"
+        },
+        {
+          "label": "Foundry Tools の変化率",
+          "value": "+61.1%",
+          "source": "cost.categories.2.deltaPercent"
+        },
+        {
+          "label": "検索カテゴリの構成比",
+          "value": "63.9%",
+          "source": "cost.categories.0.sharePercent"
+        },
+        {
+          "label": "検索カテゴリの変化率",
+          "value": "-4.7%",
+          "source": "cost.categories.0.deltaPercent"
+        }
+      ],
+      "recommendedAction": "/cost でカテゴリ別の変化率と構成比を比較し、Foundry Tools を先に確認対象とするか判断する。増加の要因（新規リソース、利用量、価格のいずれか）は未収集のため、外部確認として Azure ポータルのコスト分析で Foundry Tools の期間比較を確認し、意図した利用なら保留、想定外なら担当者と内訳を調査する。",
+      "confidence": 0.7,
+      "route": "/cost",
+      "period": "2026-12-18 スナップショット収集時点",
+      "id": "insight-04af1086"
+    }
+  ],
   "advisor": {
     "availability": "available",
     "message": "カテゴリ・影響度の件数は全ライフサイクルの推奨レコード数です。対応候補の内容別集計は完了・却下・延期を除外します。",
