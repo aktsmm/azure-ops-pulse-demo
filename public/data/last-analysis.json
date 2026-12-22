@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.4.0",
-  "generatedAt": "2026-12-18T00:10:34.546Z",
+  "generatedAt": "2026-12-22T02:33:30.177Z",
   "mode": "AZURE",
   "freshness": {
     "state": "fresh",
     "ageMinutes": 0,
-    "lastSuccessfulCollection": "2026-12-18T00:10:34.546Z",
+    "lastSuccessfulCollection": "2026-12-22T02:33:30.177Z",
     "nextScheduledCollection": "Tuesday / Friday 06:00 JST"
   },
   "scope": {
@@ -37,7 +37,7 @@
     {
       "source": "Activity Log",
       "availability": "available",
-      "message": "79 recent Activity Log events were collected without actor or resource detail."
+      "message": "68 recent Activity Log events were collected without actor or resource detail."
     },
     {
       "source": "Defender for Cloud",
@@ -121,7 +121,7 @@
       },
       {
         "id": "event-cd198459",
-        "timestamp": "2026-12-17T19:23:45.2133581Z",
+        "timestamp": "2026-12-21T19:23:49.9809056Z",
         "severity": "info",
         "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
@@ -129,7 +129,7 @@
       },
       {
         "id": "event-cc1982c6",
-        "timestamp": "2026-12-17T19:23:44.2445356Z",
+        "timestamp": "2026-12-21T19:23:48.8089742Z",
         "severity": "info",
         "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
@@ -137,7 +137,7 @@
       },
       {
         "id": "event-cb198133",
-        "timestamp": "2026-12-15T19:23:45.7498785Z",
+        "timestamp": "2026-12-19T19:23:46.8957345Z",
         "severity": "info",
         "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
@@ -145,7 +145,7 @@
       },
       {
         "id": "event-ca197fa0",
-        "timestamp": "2026-12-15T19:23:44.5990835Z",
+        "timestamp": "2026-12-19T19:23:46.0987819Z",
         "severity": "info",
         "title": "管理操作を検出",
         "detail": "公開前に実行者と対象リソースの詳細を削除しています。",
@@ -154,7 +154,7 @@
       {
         "id": "event-ff907070",
         "timestamp": "現在の収集期間",
-        "severity": "warning",
+        "severity": "info",
         "title": "Service Health イベントを検出",
         "detail": "影響を受けたサブスクリプションやリソースの詳細を除き、サービス単位の状態のみを表示します。",
         "route": "/reliability"
@@ -162,7 +162,7 @@
       {
         "id": "event-00907203",
         "timestamp": "現在の収集期間",
-        "severity": "info",
+        "severity": "warning",
         "title": "Service Health イベントを検出",
         "detail": "影響を受けたサブスクリプションやリソースの詳細を除き、サービス単位の状態のみを表示します。",
         "route": "/reliability"
@@ -203,7 +203,7 @@
       "availability": "available",
       "approximateAmount": "約¥2.2万"
     },
-    "deltaPercent": -0.8,
+    "deltaPercent": 0.3,
     "forecast": {
       "availability": "unavailable",
       "approximateAmount": null
@@ -223,20 +223,20 @@
       {
         "name": "Load Balancer",
         "approximateAmount": "約¥3千",
-        "sharePercent": 12,
+        "sharePercent": 12.1,
         "deltaPercent": -4.6
       },
       {
         "name": "Foundry Tools",
         "approximateAmount": "約¥2千",
         "sharePercent": 10,
-        "deltaPercent": 61.1
+        "deltaPercent": 101.7
       },
       {
         "name": "Storage",
         "approximateAmount": "約¥1千",
         "sharePercent": 4.7,
-        "deltaPercent": -4.9
+        "deltaPercent": -5.8
       },
       {
         "name": "Container Registry",
@@ -253,7 +253,7 @@
       {
         "name": "Logic Apps",
         "approximateAmount": "約¥1千未満",
-        "sharePercent": 2,
+        "sharePercent": 1.9,
         "deltaPercent": null
       },
       {
@@ -1766,82 +1766,110 @@
   "aiInsights": [
     {
       "severity": "warning",
-      "title": "Container Apps 環境のゾーン冗長性を現行要件で維持するか判断する",
-      "observation": "Azure Advisor の「Container Apps 環境のゾーン冗長性を確認」グループは、影響度「高」の推奨が 2 件、対象リソースが 2 件で、公開済みの対象はいずれも japaneast の microsoft.app/managedenvironments です。",
-      "impact": "影響度「高」の 2 件は、単一ゾーン依存の場合にゾーン障害でアプリが継続できない可能性がある論点です。ただし用途・許容停止時間・現在のゾーン設定は未収集のため、緊急度や障害の発生は確定できません。",
+      "title": "Storage は誤削除からの復旧とゾーン障害対策を分けて判断する",
+      "observation": "Blob の復旧確認の対象は 6 件、ゾーン障害対策の確認対象は 5 件です。公開された参照では、ゾーン対策の対象はすべて Blob の復旧確認にも含まれます。うち 1 件は TLS 互換性の確認対象でもあります。",
+      "impact": "復旧確認の 6 件にはゾーン対策の対象外も含まれるため、ゾーン対策の 5 件だけを調べると誤削除への備えを見落とす可能性があります。冗長化は誤削除や上書きからの復旧の代わりにはなりません。",
       "numericEvidence": [
         {
-          "label": "ゾーン冗長性グループの影響度高の推奨件数",
-          "value": "2 件",
-          "source": "advisor.details.groups.1.impacts.High"
-        },
-        {
-          "label": "ゾーン冗長性グループの対象リソース数",
-          "value": "2 件",
-          "source": "advisor.details.groups.1.affectedResourceCount"
-        }
-      ],
-      "recommendedAction": "/recommendations で「Container Apps 環境のゾーン冗長性を確認」の手引きと公開済み対象 2 環境を確認し、実際のゾーン設定・レプリカ数・用途・許容停止時間は未収集のため外部確認として Azure ポータルと運用担当者に確認する。本番相当で停止を許容できなければ移行方法と費用を比較して進め、再作成手順が確認済みの開発・検証用途なら、本番化や可用性要件の変更を再評価条件として保留する。",
-      "confidence": 0.8,
-      "route": "/recommendations",
-      "period": "2026-12-18 スナップショット収集時点",
-      "id": "insight-6184ed81"
-    },
-    {
-      "severity": "info",
-      "title": "ストレージアカウントの Blob 誤削除・上書きからの復旧要件を確認する",
-      "observation": "Azure Advisor の「Blob の誤削除・上書きからの復旧を確認」グループは、推奨 6 件が対象リソース 6 件に対応し、すべて microsoft.storage/storageaccounts として公開されています。",
-      "impact": "データの複製だけでは誤削除や上書きから戻せないため、6 件のストレージアカウントそれぞれで保持期間が要件に合うかが論点です。実際の論理的な削除の設定、データの重要度は未収集で、影響度「中」だけで後回しにはできません。",
-      "numericEvidence": [
-        {
-          "label": "Blob 復旧グループの推奨件数",
-          "value": "6 件",
-          "source": "advisor.details.groups.0.count"
-        },
-        {
-          "label": "Blob 復旧グループの対象リソース数",
+          "label": "Blob の復旧確認の対象数",
           "value": "6 件",
           "source": "advisor.details.groups.0.affectedResourceCount"
+        },
+        {
+          "label": "ゾーン障害対策の確認対象数",
+          "value": "5 件",
+          "source": "advisor.details.groups.10.affectedResourceCount"
+        },
+        {
+          "label": "TLS 互換性の確認対象数",
+          "value": "1 件",
+          "source": "advisor.details.groups.9.affectedResourceCount"
         }
       ],
-      "recommendedAction": "/recommendations で当該グループの手引きと公開済みの対象アカウントを確認し、論理的な削除の有効状態・保持期間・復元テストの実績は未収集のため、外部確認として Azure ポータルのストレージアカウント設定と運用担当者に確認する。重要データがあり要件を満たさなければ保持設定の有効化と保持コストを比較して進め、再生成可能な一時データや検証済みの別の復元手段がある場合は、重要データ追加時の再評価を条件に保留する。",
-      "confidence": 0.75,
+      "recommendedAction": "/recommendations で「Blob の誤削除・上書きからの復旧を確認」「Storage のゾーン障害対策を確認」「Storage の TLS 設定と接続互換性を確認」の対象を照合します。保持期間、復元テスト、現在の冗長化方式、クライアントの TLS バージョンは Azure ポータルと所有者への確認で取得してください。復旧要件を満たせなければ保護の追加を検討し、データを再生成できると確認できれば保留して、重要データの追加時に再評価します。",
+      "confidence": 0.85,
       "route": "/recommendations",
-      "period": "2026-12-18 スナップショット収集時点",
-      "id": "insight-b83682bb"
+      "period": "2026-12-22 スナップショット収集時点",
+      "id": "insight-d3f9a5f5"
     },
     {
       "severity": "info",
-      "title": "コスト増の Foundry Tools と最大構成比の Azure Cognitive Search のどちらから確認するか決める",
-      "observation": "全体の変化率は小幅な減少ですが、Foundry Tools は大きく増加しています。一方、Azure Cognitive Search は構成比が最大で、変化率は減少です。",
-      "impact": "全体の変化率が -0.8% に収まる一方で Foundry Tools は +61.1% のため、増加カテゴリの内訳確認が先です。ただし構成比は集中を示すだけで無駄の証拠ではなく、増加の原因もこのダッシュボードでは確定できません。",
+      "title": "検索サービスのレプリカ追加は可用性要件と費用を一緒に判断する",
+      "observation": "Azure Cognitive Search はコストの 63.9% を占めるサービス区分です。別に、Azure AI Search の 1 件がレプリカと可用性要件の確認対象です。",
+      "impact": "構成比 63.9% の区分に関わる変更となるため、レプリカ追加は検索の継続性だけでなく追加費用も判断材料になります。この構成比は無駄や対象単体の費用を示すものではありません。",
       "numericEvidence": [
         {
-          "label": "全体のコスト変化率",
-          "value": "-0.8%",
-          "source": "cost.deltaPercent"
-        },
-        {
-          "label": "Foundry Tools の変化率",
-          "value": "+61.1%",
-          "source": "cost.categories.2.deltaPercent"
-        },
-        {
-          "label": "検索カテゴリの構成比",
+          "label": "Azure Cognitive Search のコスト構成比",
           "value": "63.9%",
           "source": "cost.categories.0.sharePercent"
         },
         {
-          "label": "検索カテゴリの変化率",
+          "label": "レプリカ確認の対象数",
+          "value": "1 件",
+          "source": "advisor.details.groups.7.affectedResourceCount"
+        }
+      ],
+      "recommendedAction": "/recommendations の「Azure AI Search のレプリカと可用性要件を確認」で対象を確認します。現在のレプリカ数、必要な SLA、追加費用は Azure ポータルと運用担当者への確認で取得してください。検索の継続が必要で現行構成が満たさなければ追加を検討し、停止を許容する検証用途で復旧も確認できれば保留して、本番化や SLA 要件の変更時に再評価します。",
+      "confidence": 0.8,
+      "route": "/recommendations",
+      "period": "2026-12-22 スナップショット収集時点",
+      "id": "insight-8014c1db"
+    },
+    {
+      "severity": "info",
+      "title": "コストの変化は Foundry Tools の区分から確認する",
+      "observation": "全体の変化が +0.3% であるのに対し、Foundry Tools は +101.7% で、構成比は 10% です。最大の区分である Azure Cognitive Search は -4.7% です。",
+      "impact": "Foundry Tools の +101.7% は全体の +0.3% からは見えにくいため、構成比の大きい順だけで確認すると増加した区分を後回しにする可能性があります。原因や無駄の有無はこの比較では分かりません。",
+      "numericEvidence": [
+        {
+          "label": "全体のコスト変化率",
+          "value": "+0.3%",
+          "source": "cost.deltaPercent"
+        },
+        {
+          "label": "Foundry Tools の変化率",
+          "value": "+101.7%",
+          "source": "cost.categories.2.deltaPercent"
+        },
+        {
+          "label": "Foundry Tools の構成比",
+          "value": "10%",
+          "source": "cost.categories.2.sharePercent"
+        },
+        {
+          "label": "最大の検索サービス区分の変化率",
           "value": "-4.7%",
           "source": "cost.categories.0.deltaPercent"
         }
       ],
-      "recommendedAction": "/cost でカテゴリ別の変化率と構成比を比較し、Foundry Tools を先に確認対象とするか判断する。増加の要因（新規リソース、利用量、価格のいずれか）は未収集のため、外部確認として Azure ポータルのコスト分析で Foundry Tools の期間比較を確認し、意図した利用なら保留、想定外なら担当者と内訳を調査する。",
-      "confidence": 0.7,
+      "recommendedAction": "/cost で Foundry Tools と全体や他の区分の変化を比較します。使用量や課金項目の内訳は、外部確認として Azure ポータルのコスト分析で取得してください。想定した利用と確認できれば対応を保留して次の比較時に再評価し、説明できなければ担当者と利用内容の見直しを検討します。",
+      "confidence": 0.85,
       "route": "/cost",
-      "period": "2026-12-18 スナップショット収集時点",
-      "id": "insight-04af1086"
+      "period": "2026-12-22 スナップショット収集時点",
+      "id": "insight-e12a54e3"
+    },
+    {
+      "severity": "warning",
+      "title": "VMSS の自動修復より先にアプリ正常性の判定を確認する",
+      "observation": "公開された参照では、アプリ正常性監視の確認対象 1 件と、自動修復の確認対象 1 件が同じ VMSS です。",
+      "impact": "同じ対象の 1 件で正常性を正しく判定できないまま自動修復を判断すると、異常の見逃しや不要な修復につながる可能性があります。正常性の判定確認が修復方式を決める前提になります。",
+      "numericEvidence": [
+        {
+          "label": "アプリ正常性監視の確認対象数",
+          "value": "1 件",
+          "source": "advisor.details.groups.13.affectedResourceCount"
+        },
+        {
+          "label": "自動修復の確認対象数",
+          "value": "1 件",
+          "source": "advisor.details.groups.12.affectedResourceCount"
+        }
+      ],
+      "recommendedAction": "/recommendations で「VMSS のアプリ正常性監視を確認」と「VMSS の自動修復と復旧手順を確認」の対象を照合します。正常性の判定結果、修復ポリシー、状態保持の有無は Azure ポータルと運用担当者への確認で取得してください。判定を検証できれば自動修復の試験に進み、状態保持などで不向きな場合は手動復旧が許容時間内に終わることを確認して保留し、更新方式の変更時に再評価します。",
+      "confidence": 0.85,
+      "route": "/recommendations",
+      "period": "2026-12-22 スナップショット収集時点",
+      "id": "insight-d3cd812e"
     }
   ],
   "advisor": {

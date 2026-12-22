@@ -1763,7 +1763,115 @@
       "flows": []
     }
   },
-  "aiInsights": [],
+  "aiInsights": [
+    {
+      "severity": "warning",
+      "title": "Storage は誤削除からの復旧とゾーン障害対策を分けて判断する",
+      "observation": "Blob の復旧確認の対象は 6 件、ゾーン障害対策の確認対象は 5 件です。公開された参照では、ゾーン対策の対象はすべて Blob の復旧確認にも含まれます。うち 1 件は TLS 互換性の確認対象でもあります。",
+      "impact": "復旧確認の 6 件にはゾーン対策の対象外も含まれるため、ゾーン対策の 5 件だけを調べると誤削除への備えを見落とす可能性があります。冗長化は誤削除や上書きからの復旧の代わりにはなりません。",
+      "numericEvidence": [
+        {
+          "label": "Blob の復旧確認の対象数",
+          "value": "6 件",
+          "source": "advisor.details.groups.0.affectedResourceCount"
+        },
+        {
+          "label": "ゾーン障害対策の確認対象数",
+          "value": "5 件",
+          "source": "advisor.details.groups.10.affectedResourceCount"
+        },
+        {
+          "label": "TLS 互換性の確認対象数",
+          "value": "1 件",
+          "source": "advisor.details.groups.9.affectedResourceCount"
+        }
+      ],
+      "recommendedAction": "/recommendations で「Blob の誤削除・上書きからの復旧を確認」「Storage のゾーン障害対策を確認」「Storage の TLS 設定と接続互換性を確認」の対象を照合します。保持期間、復元テスト、現在の冗長化方式、クライアントの TLS バージョンは Azure ポータルと所有者への確認で取得してください。復旧要件を満たせなければ保護の追加を検討し、データを再生成できると確認できれば保留して、重要データの追加時に再評価します。",
+      "confidence": 0.85,
+      "route": "/recommendations",
+      "period": "2026-12-22 スナップショット収集時点",
+      "id": "insight-d3f9a5f5"
+    },
+    {
+      "severity": "info",
+      "title": "検索サービスのレプリカ追加は可用性要件と費用を一緒に判断する",
+      "observation": "Azure Cognitive Search はコストの 63.9% を占めるサービス区分です。別に、Azure AI Search の 1 件がレプリカと可用性要件の確認対象です。",
+      "impact": "構成比 63.9% の区分に関わる変更となるため、レプリカ追加は検索の継続性だけでなく追加費用も判断材料になります。この構成比は無駄や対象単体の費用を示すものではありません。",
+      "numericEvidence": [
+        {
+          "label": "Azure Cognitive Search のコスト構成比",
+          "value": "63.9%",
+          "source": "cost.categories.0.sharePercent"
+        },
+        {
+          "label": "レプリカ確認の対象数",
+          "value": "1 件",
+          "source": "advisor.details.groups.7.affectedResourceCount"
+        }
+      ],
+      "recommendedAction": "/recommendations の「Azure AI Search のレプリカと可用性要件を確認」で対象を確認します。現在のレプリカ数、必要な SLA、追加費用は Azure ポータルと運用担当者への確認で取得してください。検索の継続が必要で現行構成が満たさなければ追加を検討し、停止を許容する検証用途で復旧も確認できれば保留して、本番化や SLA 要件の変更時に再評価します。",
+      "confidence": 0.8,
+      "route": "/recommendations",
+      "period": "2026-12-22 スナップショット収集時点",
+      "id": "insight-8014c1db"
+    },
+    {
+      "severity": "info",
+      "title": "コストの変化は Foundry Tools の区分から確認する",
+      "observation": "全体の変化が +0.3% であるのに対し、Foundry Tools は +101.7% で、構成比は 10% です。最大の区分である Azure Cognitive Search は -4.7% です。",
+      "impact": "Foundry Tools の +101.7% は全体の +0.3% からは見えにくいため、構成比の大きい順だけで確認すると増加した区分を後回しにする可能性があります。原因や無駄の有無はこの比較では分かりません。",
+      "numericEvidence": [
+        {
+          "label": "全体のコスト変化率",
+          "value": "+0.3%",
+          "source": "cost.deltaPercent"
+        },
+        {
+          "label": "Foundry Tools の変化率",
+          "value": "+101.7%",
+          "source": "cost.categories.2.deltaPercent"
+        },
+        {
+          "label": "Foundry Tools の構成比",
+          "value": "10%",
+          "source": "cost.categories.2.sharePercent"
+        },
+        {
+          "label": "最大の検索サービス区分の変化率",
+          "value": "-4.7%",
+          "source": "cost.categories.0.deltaPercent"
+        }
+      ],
+      "recommendedAction": "/cost で Foundry Tools と全体や他の区分の変化を比較します。使用量や課金項目の内訳は、外部確認として Azure ポータルのコスト分析で取得してください。想定した利用と確認できれば対応を保留して次の比較時に再評価し、説明できなければ担当者と利用内容の見直しを検討します。",
+      "confidence": 0.85,
+      "route": "/cost",
+      "period": "2026-12-22 スナップショット収集時点",
+      "id": "insight-e12a54e3"
+    },
+    {
+      "severity": "warning",
+      "title": "VMSS の自動修復より先にアプリ正常性の判定を確認する",
+      "observation": "公開された参照では、アプリ正常性監視の確認対象 1 件と、自動修復の確認対象 1 件が同じ VMSS です。",
+      "impact": "同じ対象の 1 件で正常性を正しく判定できないまま自動修復を判断すると、異常の見逃しや不要な修復につながる可能性があります。正常性の判定確認が修復方式を決める前提になります。",
+      "numericEvidence": [
+        {
+          "label": "アプリ正常性監視の確認対象数",
+          "value": "1 件",
+          "source": "advisor.details.groups.13.affectedResourceCount"
+        },
+        {
+          "label": "自動修復の確認対象数",
+          "value": "1 件",
+          "source": "advisor.details.groups.12.affectedResourceCount"
+        }
+      ],
+      "recommendedAction": "/recommendations で「VMSS のアプリ正常性監視を確認」と「VMSS の自動修復と復旧手順を確認」の対象を照合します。正常性の判定結果、修復ポリシー、状態保持の有無は Azure ポータルと運用担当者への確認で取得してください。判定を検証できれば自動修復の試験に進み、状態保持などで不向きな場合は手動復旧が許容時間内に終わることを確認して保留し、更新方式の変更時に再評価します。",
+      "confidence": 0.85,
+      "route": "/recommendations",
+      "period": "2026-12-22 スナップショット収集時点",
+      "id": "insight-d3cd812e"
+    }
+  ],
   "advisor": {
     "availability": "available",
     "message": "カテゴリ・影響度の件数は全ライフサイクルの推奨レコード数です。対応候補の内容別集計は完了・却下・延期を除外します。",
