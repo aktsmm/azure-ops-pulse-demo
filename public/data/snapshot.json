@@ -1763,7 +1763,110 @@
       "flows": []
     }
   },
-  "aiInsights": [],
+  "aiInsights": [
+    {
+      "severity": "warning",
+      "title": "Storage は接続互換性と復旧要件を先に確認し、ゾーン冗長化を判断する",
+      "observation": "「Storage の TLS 設定と接続互換性を確認」は 1 件で、その公開対象である eastasia のアカウントは、Blob の復旧確認（6 件）とゾーン障害対策（5 件）の対象にも含まれます。",
+      "impact": "この 1 件の対象では、接続できるか、誤削除から戻せるか、ゾーン停止に耐えられるかという別々の判断が重なります。冗長化だけでは接続互換性や誤削除への備えは確認できません。",
+      "numericEvidence": [
+        {
+          "label": "TLS 確認の推奨レコード数",
+          "value": "1 件",
+          "source": "advisor.details.groups.9.count"
+        },
+        {
+          "label": "Blob 復旧確認の推奨レコード数",
+          "value": "6 件",
+          "source": "advisor.details.groups.0.count"
+        },
+        {
+          "label": "ゾーン障害対策の推奨レコード数",
+          "value": "5 件",
+          "source": "advisor.details.groups.10.count"
+        }
+      ],
+      "recommendedAction": "/recommendations で「Storage の TLS 設定と接続互換性を確認」の案内と対象を確認し、実際の接続バージョンと適用条件は Azure ポータルと利用者への確認で調べます。非互換の接続があればクライアント改修と検証を先に計画します。続いて保持設定と許容停止時間を Azure ポータルと所有者に確認し、再生成できないデータは復旧保護と冗長化を費用と比較します。再生成手順と停止許容が確認できれば保留し、重要データの追加時に再評価します。",
+      "confidence": 0.82,
+      "route": "/recommendations",
+      "period": "2026-12-25 スナップショット収集時点",
+      "id": "insight-4d86e2be"
+    },
+    {
+      "severity": "warning",
+      "title": "Service Health の通知が担当者に届くかを確認し、アラート追加を判断する",
+      "observation": "Service Health の継続中イベントは 6 件あり、推奨事項には「Service Health の通知経路を確認」が 1 件あります。両者が同じ対象に関するものかは確認できません。",
+      "impact": "継続中イベントが 6 件ある状況では、自環境に関係する通知を担当者が受け取れるかの確認に価値があります。件数だけでは利用者への影響や通知の欠落は判断できません。",
+      "numericEvidence": [
+        {
+          "label": "継続中のイベント数",
+          "value": "6 件",
+          "source": "reliability.serviceHealth.activeEvents"
+        },
+        {
+          "label": "通知経路の推奨レコード数",
+          "value": "1 件",
+          "source": "advisor.details.groups.8.count"
+        }
+      ],
+      "recommendedAction": "/recommendations で「Service Health の通知経路を確認」の案内を読みます。イベントの対象サービス・リージョン、アラート設定、受信担当、通知テスト結果は Azure ポータルの Service Health と担当者への確認で調べます。関係する範囲の通知が届かなければアラートの追加や修正を検討し、同等の連絡経路が検証済みなら保留して対象範囲の変更時に再評価します。",
+      "confidence": 0.76,
+      "route": "/recommendations",
+      "period": "2026-12-25 スナップショット収集時点",
+      "id": "insight-5f4e9e0c"
+    },
+    {
+      "severity": "info",
+      "title": "Azure AI Search のレプリカ追加は、検索の停止許容と費用を併せて判断する",
+      "observation": "「Azure AI Search のレプリカと可用性要件を確認」が 1 件あります。費用構成では Azure Cognitive Search のカテゴリが 62.1% を占めます。費用はカテゴリ単位で、対象サービス単体の額ではありません。",
+      "impact": "構成比が 62.1% のカテゴリに関わる増強は、全体の支出にも影響し得ます。一方で構成比は無駄の証拠ではなく、費用だけを理由に可用性の検討を見送る判断には使えません。",
+      "numericEvidence": [
+        {
+          "label": "レプリカ確認の推奨レコード数",
+          "value": "1 件",
+          "source": "advisor.details.groups.7.count"
+        },
+        {
+          "label": "検索カテゴリの費用構成比",
+          "value": "62.1%",
+          "source": "cost.categories.0.sharePercent"
+        }
+      ],
+      "recommendedAction": "/recommendations で「Azure AI Search のレプリカと可用性要件を確認」の案内と対象を確認します。現在のレプリカ数、必要な SLA、追加費用は Azure ポータルと所有者への確認で調べます。検索の継続が必要で現構成が条件を満たさなければ追加を検討し、停止を許容する検証用途で性能と復旧を確認済みなら保留して本番化時に再評価します。",
+      "confidence": 0.78,
+      "route": "/recommendations",
+      "period": "2026-12-25 スナップショット収集時点",
+      "id": "insight-4f72f2a2"
+    },
+    {
+      "severity": "info",
+      "title": "費用の調査は Foundry Tools の増加が想定どおりかの確認から始める",
+      "observation": "全体の費用変化は 1.8% ですが、Foundry Tools は 108% 増です。構成比が最大の Azure Cognitive Search は -4.9% です。",
+      "impact": "全体の 1.8% だけではカテゴリ内の大きな変化を見落とし得ます。108% 増の Foundry Tools は利用計画との照合を優先する材料ですが、原因や無駄かどうかは分かりません。",
+      "numericEvidence": [
+        {
+          "label": "全体の費用変化率",
+          "value": "1.8%",
+          "source": "cost.deltaPercent"
+        },
+        {
+          "label": "Foundry Tools の費用変化率",
+          "value": "108%",
+          "source": "cost.categories.1.deltaPercent"
+        },
+        {
+          "label": "検索カテゴリの費用変化率",
+          "value": "-4.9%",
+          "source": "cost.categories.0.deltaPercent"
+        }
+      ],
+      "recommendedAction": "/cost で Foundry Tools と全体や他カテゴリの変化を比較します。増加の内訳は Azure ポータルのコスト分析で調べ、利用計画は担当者に確認します。想定外の利用なら利用条件の見直しを検討し、予定した検証や利用拡大で説明できれば変更を保留して、次回収集でも増加が続くかを再評価します。",
+      "confidence": 0.84,
+      "route": "/cost",
+      "period": "2026-12-25 スナップショット収集時点",
+      "id": "insight-c187b419"
+    }
+  ],
   "advisor": {
     "availability": "available",
     "message": "カテゴリ・影響度の件数は全ライフサイクルの推奨レコード数です。対応候補の内容別集計は完了・却下・延期を除外します。",
